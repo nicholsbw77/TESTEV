@@ -1,0 +1,1860 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: GTW THC DI BMS CP PLCRLY GTWU BMSBTL BMSCPLDBTL CHGS CHG DBG DIS CHGSVI FCFWD CHGPH1 CHGVI CHGPH2 CHGPH3 CHGRLY CHGSPH1 CHGSPH2 CHGSPH3 Vector_XXX TOOL PM PMS DCDC DICPLDBTL PLC PMBTL RCMVDC CMP VBOX
+
+
+BO_ 14 ID00ESTW_ANGLHP_STAT: 8 ANY
+ SG_ StW_AnglHP : 5|14@0+ (0.1,-819.2) [-819.2|819] "deg"  DI
+ SG_ StW_AnglHP_Spd : 21|14@0+ (0.5,-4096) [-4096|4095.5] "deg/s" Vector__XXX
+ SG_ StW_AnglHP_Sens_Id : 35|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ StW_AnglHP_Sens_Stat : 33|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ MC_STW_ANGLHP_STAT : 55|4@0+ (1,0) [0|15] ""  DI
+ SG_ CRC_STW_ANGLHP_STAT : 63|8@0+ (1,0) [0|255] ""  DI
+
+BO_ 389 ID185ESP_brakeTorque: 8 ANY
+ SG_ ESP_brakeTorqueFrL : 0|12@1+ (2,0) [0|8190] "Nm"  DI
+ SG_ ESP_brakeTorqueFrR : 12|12@1+ (2,0) [0|8190] "Nm"  DI
+ SG_ ESP_brakeTorqueReL : 24|12@1+ (2,0) [0|8190] "Nm"  DI
+ SG_ ESP_brakeTorqueReR : 36|12@1+ (2,0) [0|8190] "Nm"  DI
+ SG_ ESP_brakeTorqueQF : 50|2@1+ (1,0) [0|3] ""  DI
+ SG_ ESP_brakeTorqueCounter : 52|4@1+ (1,0) [0|15] ""  DI
+ SG_ ESP_brakeTorqueChecksum : 56|8@1+ (1,0) [0|255] ""  DI
+
+BO_ 518 ID206DI_btcRequest: 8 ANY
+ SG_ DI_btcRequest_FrL : 0|12@1+ (2,0) [0|8190] "Nm"  GTW
+ SG_ DI_btcRequest_FrR : 12|12@1+ (2,0) [0|8190] "Nm"  GTW
+ SG_ DI_btcRequest_ReL : 24|12@1+ (2,0) [0|8190] "Nm"  GTW
+ SG_ DI_btcRequest_ReR : 36|12@1+ (2,0) [0|8190] "Nm"  GTW
+ SG_ DI_btcRequestActive_FrR : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ DI_btcRequestActive_ReL : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ DI_btcRequestActive_FrL : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ DI_btcRequestActive_ReR : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ DI_btcRequestCounter : 52|4@1+ (1,0) [0|15] ""  GTW
+ SG_ DI_btcRequestChecksum : 56|8@1+ (1,0) [0|255] ""  GTW
+
+BO_ 523 ID20BCHGPH3_lineStatus: 8 ANY
+ SG_ CHGPH3_line2Voltage : 0|8@1+ (2,0) [0|510] "V"  CHGVI
+ SG_ CHGPH3_inputVoltage : 8|9@1+ (1,0) [0|511] "V"  CHGVI
+ SG_ CHGPH3_chargeEnabled : 17|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_chargerFault : 18|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_currentIsAvailable : 19|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_lineIsAC : 20|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_line2IsAC : 21|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_FCInputVoltage : 22|10@1- (1,0) [-512|511] "V"  CHGVI
+ SG_ CHGPH3_availableLineCurrent : 32|9@1+ (0.06666,0) [0|34] "A"  CHGVI
+ SG_ CHGPH3_lineCurrent : 41|9@1+ (0.06666,0) [0|34] "A"  CHGVI
+ SG_ CHGPH3_inputCalibrating : 50|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_outputVoltageCalibrating : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGPH3_outputCurrentCalibrating : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGPH3_lineFrequency : 56|8@1+ (0.431373,0) [0|110.000115] "Hz"  CHGVI
+
+BO_ 524 ID20CCHG_lineStatus: 8 ANY
+ SG_ CHG_line2Voltage : 0|8@1+ (2,0) [0|510] "V"  DBG
+ SG_ CHG_inputVoltage : 8|9@1+ (1,0) [0|511] "V"  BMS
+ SG_ CHG_chargeEnabled : 17|1@1+ (1,0) [0|1] ""  BMS
+ SG_ CHG_chargerFault : 18|1@1+ (1,0) [0|1] ""  BMS
+ SG_ CHG_numPhases : 19|2@1+ (1,0) [0|3] ""  BMS
+ SG_ CHG_powerAvailable : 21|11@1+ (0.01,0) [0|20.47] "kW"  BMS
+ SG_ CHG_instantPowerAvailable : 32|7@1+ (0.2,0) [0|25.4] "kW"  BMS
+ SG_ CHG_lineCurrent : 39|9@1+ (0.16666,0) [0|85.16] "A"  GTW
+ SG_ CHG_availableLineCurrent : 48|9@1+ (0.16666,0) [0|85.16] "A"  BMS
+ SG_ CHG_cableCurrentLimit : 57|7@1+ (1,0) [0|128] "A"  CHGS
+
+BO_ 538 ID21ATHC_shutterGen1Status: 8 ANY
+ SG_ THC_shutterRadLtState : 0|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterRadLtSubstate : 3|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterRadLtIsCalibrating : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtIsCalibrated : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtIsMechFaulted : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtIsMechBlocked : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtHasSnsFault : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtIsOvertemp : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadLtElecFault : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtState : 16|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterRadRtSubstate : 19|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterRadRtIsCalibrating : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtIsCalibrated : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtIsMechFaulted : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtIsMechBlocked : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtHasSnsFault : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtIsOvertemp : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterRadRtElecFault : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtState : 32|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterCondLtSubstate : 35|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterCondLtIsCalibrating : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtIsCalibrated : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtIsMechFaulted : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtIsMechBlocked : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtHasSnsFault : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtIsOvertemp : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondLtElecFault : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtState : 48|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterCondRtSubstate : 51|3@1+ (1,0) [0|7] ""  GTW
+ SG_ THC_shutterCondRtIsCalibrating : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtIsCalibrated : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtIsMechFaulted : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtIsMechBlocked : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtHasSnsFault : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtIsOvertemp : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ THC_shutterCondRtElecFault : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 539 ID21BCHGPH3_status: 8 ANY
+ SG_ CHGPH3_PHEnableLine : 0|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_VDiffOK : 1|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_antiSpark : 2|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_preCharge : 3|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_mainState : 4|4@1+ (1,0) [0|15] ""  CHGVI
+ SG_ CHGPH3_voltageLimitAchieved : 8|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_requestHVACPowerOn : 9|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_retryCount : 12|2@1+ (1,0) [0|3] ""  CHGVI
+ SG_ CHGPH3_lineOffset : 14|9@1- (0.5,0) [-128|127.5] "V"  CHGVI
+ SG_ CHGPH3_line2Offset : 23|9@1- (0.5,0) [-128|127.5] "V"  CHGVI
+ SG_ CHGPH3_vGDV : 32|8@1+ (0.1,0) [0|25.5] "V"  CHGVI
+ SG_ CHGPH3_subState : 40|6@1+ (1,0) [0|63] ""  CHGVI
+ SG_ CHGPH3_pwmEnable : 46|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_pllLocked : 47|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_GFCICurrent : 48|8@1+ (0.2,0) [0|51] "mA"  CHGVI
+ SG_ CHGPH3_IBatCmd : 56|8@1+ (0.25,0) [0|63.75] "A"  CHGVI
+
+BO_ 558 ID22ECHGVI_HVJBstatus: 8 ANY
+ SG_ HVJB_Temperature : 0|8@1+ (1,0) [0|255] "C"  CHGS
+ SG_ HVJB_Current : 8|12@1- (0.1,0) [-204.8|204.7] "A"  GTW
+ SG_ HVJB_Fault : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ HVJB_FCContactorsDriven : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ HVJB_FCDidNotClose : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ HVJB_FCWelded : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ HVJB_OT : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ HVJB_FCCtrFaultLine : 32|8@1+ (0.013,0) [0|3.315] "V"  GTW
+ SG_ CHGVI_PwrCmdPilotCurrent : 40|10@1+ (0.1,0) [0|100] "A"  CHGS
+
+BO_ 568 ID238STW_ACTN_RQ: 8 ANY
+ SG_ SpdCtrlLvr_Stat : 0|6@1+ (1,0) [0|63] ""  PM
+ SG_ VSL_Enbl_Rq : 6|1@1+ (1,0) [0|1] ""  PM
+ SG_ SpdCtrlLvrStat_Inv : 7|1@1+ (1,0) [0|1] ""  PM
+ SG_ DTR_Dist_Rq : 8|8@1+ (1,0) [0|200] "" Vector__XXX
+ SG_ TurnIndLvr_Stat : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ HiBmLvr_Stat : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WprWashSw_Psd : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ WprWash_R_Sw_Posn_V2 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StW_Lvr_Stat : 24|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ StW_Cond_Flt : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Cond_Psd : 28|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ HrnSw_Psd : 30|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ StW_Sw00_Psd : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw01_Psd : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw02_Psd : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw03_Psd : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw04_Psd : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw05_Psd : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw06_Psd : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw07_Psd : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw08_Psd : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw09_Psd : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw10_Psd : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw11_Psd : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw12_Psd : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw13_Psd : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw14_Psd : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ StW_Sw15_Psd : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ WprSw6Posn : 48|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ MC_STW_ACTN_RQ : 52|4@1+ (1,0) [0|15] ""  DI
+ SG_ CRC_STW_ACTN_RQ : 56|8@1+ (1,0) [0|255] ""  DI
+
+BO_ 569 ID239CHGPH_2_thermalStatus: 8 ANY
+ SG_ CHGPH_2_tempLegA : 0|8@1+ (1,-40) [-40|214] "C"  CHGVI
+ SG_ CHGPH_2_tempLegB : 8|8@1+ (1,-40) [-40|214] "C"  CHGVI
+ SG_ CHGPH_2_noFlowRequired : 16|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_2_setpointLineCurrent : 24|9@1+ (0.06666,0) [0|34] "A"  CHGVI
+ SG_ CHGPH_2_leakageTestDecayMs : 40|16@1+ (1,0) [0|65535] "ms"  GTW
+
+BO_ 582 ID246UI_solarData: 5 ANY
+ SG_ UI_solarAzimuthAngle : 0|16@1- (1,0) [0|360] "deg"  THC
+ SG_ UI_solarAzimuthAngleCarRef : 16|9@1- (1,0) [-180|180] "deg"  THC
+ SG_ UI_isSunUp : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ UI_solarElevationAngle : 32|8@1- (1,0) [-90|90] "deg"  THC
+
+BO_ 583 ID247CHGPH_1_thermalStatus2: 8 ANY
+ SG_ CHGPH_1_thermalCurrentLimit : 0|8@1+ (0.234375,0) [0|60] "A"  CHGVI
+ SG_ CHGPH_1_tempPercent : 8|8@1+ (0.4,0) [0|100] "%"  CHGVI
+ SG_ CHGPH_1_buckFreq : 16|10@1+ (0.341797,0) [0|350] "kHz"  CHGVI
+ SG_ CHGPH_1_prechargeTarget : 26|9@1+ (0.976563,0) [0|500] "V"  GTW
+ SG_ CHGPH_1_buck2_reg_TBPHS : 35|9@1+ (1,0) [0|500] ""  CHGVI
+ SG_ CHGPH_1_buck_reg_TBPRD : 44|9@1+ (1,0) [0|500] ""  CHGVI
+ SG_ CHGPH_1_rampingPhase : 53|1@1+ (1,0) [0|1] ""  CHGVI
+
+BO_ 585 ID249CHGPH_2_thermalStatus2: 8 ANY
+ SG_ CHGPH_2_thermalCurrentLimit : 0|8@1+ (0.234375,0) [0|60] "A"  CHGVI
+ SG_ CHGPH_2_tempPercent : 8|8@1+ (0.4,0) [0|100] "%"  CHGVI
+ SG_ CHGPH_2_buckFreq : 16|10@1+ (0.341797,0) [0|350] "kHz"  CHGVI
+ SG_ CHGPH_2_prechargeTarget : 26|9@1+ (0.976563,0) [0|500] "V"  GTW
+ SG_ CHGPH_2_buck2_reg_TBPHS : 35|9@1+ (1,0) [0|500] ""  CHGVI
+ SG_ CHGPH_2_buck_reg_TBPRD : 44|9@1+ (1,0) [0|500] ""  CHGVI
+ SG_ CHGPH_2_rampingPhase : 53|1@1+ (1,0) [0|1] ""  CHGVI
+
+BO_ 590 ID24ECHGVI_FSPInfo: 8 ANY
+ SG_ CHGVI_FSP_infoMux M : 0|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoProtocol m0 : 8|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoErrorCode m0 : 16|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoPlugTemperature m0 : 24|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoMajor m0 : 32|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoMinor m0 : 40|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infosubMinor m0 : 48|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoCountry m0 : 56|8@1+ (1,0) [0|255] ""  GTW
+ SG_ CHGVI_FSP_infoSerialLow m1 : 8|56@1+ (1,0) [0|72057594037927935] ""  GTW
+ SG_ CHGVI_FSP_infoSerialHigh m2 : 8|56@1+ (1,0) [0|72057594037927935] ""  GTW
+ SG_ CHGVI_FSP_infoPartLow m3 : 8|56@1+ (1,0) [0|72057594037927935] ""  GTW
+ SG_ CHGVI_FSP_infoPartMid m4 : 8|56@1+ (1,0) [0|72057594037927935] ""  GTW
+ SG_ CHGVI_FSP_infoPartHigh m5 : 8|48@1+ (1,0) [0|281474976710655] ""  GTW
+ SG_ CHGVI_FSP_infoPcbTemperature m5 : 56|8@1- (1,0) [-128|127] ""  GTW
+
+BO_ 616 ID268PT_c_THCResponse: 8 ANY
+ SG_ PT_c_PtcReady_Flag : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PT_c_Ptc1State_Flag : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PT_c_Ptc2State_Flag : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PT_c_Ptc3State_Flag : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PT_c_PtcConsumptionPwr_W : 16|16@1+ (1,0) [0|10000] "W"  THC
+ SG_ PT_c_PtcInputVolt_V : 32|8@1+ (2,0) [0|500] "V" Vector__XXX
+ SG_ PT_c_PtcCurrent_A : 40|8@1+ (0.2,0) [0|50] "A"  THC
+ SG_ PT_c_PtcDutyFB_Perc : 48|8@1+ (0.5,0) [0|100] "%"  THC
+
+BO_ 665 ID299CHGSPH2_status: 8 ANY
+ SG_ CHGSPH2_PHEnableLine : 0|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_VDiffOK : 1|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_antiSpark : 2|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_preCharge : 3|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_mainState : 4|4@1+ (1,0) [0|15] ""  CHGSVI
+ SG_ CHGSPH2_voltageLimitAchieved : 8|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_requestHVACPowerOn : 9|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_retryCount : 12|2@1+ (1,0) [0|3] ""  CHGSVI
+ SG_ CHGSPH2_lineOffset : 14|9@1- (0.5,0) [-128|127.5] "V"  CHGSVI
+ SG_ CHGSPH2_line2Offset : 23|9@1- (0.5,0) [-128|127.5] "V"  CHGSVI
+ SG_ CHGSPH2_vGDV : 32|8@1+ (0.1,0) [0|25.5] "V"  CHGSVI
+ SG_ CHGSPH2_subState : 40|6@1+ (1,0) [0|63] ""  CHGSVI
+ SG_ CHGSPH2_pwmEnable : 46|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_pllLocked : 47|1@1+ (1,0) [0|1] ""  CHGSVI
+ SG_ CHGSPH2_GFCICurrent : 48|8@1+ (0.2,0) [0|51] "mA"  CHGSVI
+ SG_ CHGSPH2_IBatCmd : 56|8@1+ (0.25,0) [0|63.75] "A"  CHGSVI
+
+BO_ 695 ID2B7CHGSPH1_thermalStatus: 8 ANY
+ SG_ CHGSPH1_tempLegA : 0|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH1_tempLegB : 8|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH1_noFlowRequired : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH1_setpointLineCurrent : 24|9@1+ (0.06666,0) [0|34] "A" Vector__XXX
+ SG_ CHGSPH1_leakageTestDecayMs : 40|16@1+ (1,0) [0|65535] "ms"  CHGSVI
+
+BO_ 697 ID2B9CHGSPH2_thermalStatus: 8 ANY
+ SG_ CHGSPH2_tempLegA : 0|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH2_tempLegB : 8|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH2_noFlowRequired : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_setpointLineCurrent : 24|9@1+ (0.06666,0) [0|34] "A" Vector__XXX
+ SG_ CHGSPH2_leakageTestDecayMs : 40|16@1+ (1,0) [0|65535] "ms"  CHGSVI
+
+BO_ 699 ID2BBCHGSPH3_thermalStatus: 8 ANY
+ SG_ CHGSPH3_tempLegA : 0|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH3_tempLegB : 8|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ CHGSPH3_noFlowRequired : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_setpointLineCurrent : 24|9@1+ (0.06666,0) [0|34] "A" Vector__XXX
+ SG_ CHGSPH3_leakageTestDecayMs : 40|16@1+ (1,0) [0|65535] "ms"  CHGSVI
+
+BO_ 700 ID2BCCHGS_thermalStatus: 8 ANY
+ SG_ CHGS_igbtTemperature : 0|8@1+ (1,-40) [-40|214] "C"  GTW
+ SG_ CHGS_magneticsTemperature : 8|8@1+ (1,-40) [-40|214] "C"  GTW
+ SG_ CHGS_magneticsTempMax : 24|8@1+ (1,-40) [-40|214] "C"  GTW
+ SG_ CHGS_igbtTempMax : 32|8@1+ (1,-40) [-40|214] "C"  GTW
+ SG_ CHGS_inletPassiveTarget : 40|8@1+ (1,-40) [-40|214] "C"  GTW
+ SG_ CHGS_noFlowRequired : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_setpointLineCurrent : 49|7@1+ (1,0) [0|127] "A"  DBG
+ SG_ CHGS_outletTemperature : 56|8@1+ (1,-40) [-40|215] "C"  GTW
+
+BO_ 708 ID2C4FC_limitsHighPower: 8 ANY
+ SG_ FC_powerLimit_value : 0|16@1- (1,0) [-32767|32767] "*10^exp kW"  BMS
+ SG_ FC_currentLimit_value : 16|16@1- (1,0) [-32767|32767] "*10^exp A"  BMS
+ SG_ FC_minVoltageLimit_value : 32|16@1- (1,0) [-32767|32767] "*10^exp V"  BMS
+ SG_ FC_powerLimit_exp : 48|3@1- (1,0) [-4|3] ""  BMS
+ SG_ FC_currentLimit_exp : 51|3@1- (1,0) [-4|3] ""  BMS
+ SG_ FC_minVoltageLimit_exp : 54|3@1- (1,0) [-4|3] ""  BMS
+
+BO_ 711 ID2C7CHGSPH1_thermalStatus2: 8 ANY
+ SG_ CHGSPH1_thermalCurrentLimit : 0|8@1+ (0.234375,0) [0|60] "A" Vector__XXX
+ SG_ CHGSPH1_tempPercent : 8|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ CHGSPH1_buckFreq : 16|10@1+ (0.341797,0) [0|350] "kHz" Vector__XXX
+ SG_ CHGSPH1_prechargeTarget : 26|9@1+ (0.976563,0) [0|500] "V"  GTW
+ SG_ CHGSPH1_buck2_reg_TBPHS : 35|9@1+ (1,0) [0|500] "" Vector__XXX
+ SG_ CHGSPH1_buck_reg_TBPRD : 44|9@1+ (1,0) [0|500] "" Vector__XXX
+ SG_ CHGSPH1_rampingPhase : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 772 ID304EPB_alertMatrix0: 8 ANY
+ SG_ EPB_f001_leftEncIntrpt : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f002_leftIdleOc : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f003_leftEncIrrational : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f004_leftEncoderSna : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f005_leftOc : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f006_leftUc : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f007_leftEndStop : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f008_leftShortApply : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f009_leftNShort : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f010_leftPShort : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f011_leftNOpen : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f012_leftPOpen : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f013_leftEnaStuckHigh : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f014_leftEnaStuckLow : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f015_leftDriveDuration : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f016_leftPHalfBridge : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f017_leftNHalfBridge : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f018_leftNvOv : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f019_leftNvUv : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f020_leftPvOv : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f021_leftPvUv : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f022_leftSubstateErr : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f023_leftFirstShortApply : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f024_motorShortedReleaseL : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f025_motorShortedApplyL : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f026_noCurrentCalL : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f027_spuriousEncIntL : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f028_reqStateErr : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f029_stateErr : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f030_interProcSpi : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f031_chgMIA : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f032_canDisabled : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f033_canHardware : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f034_canData : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f035_canErr : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f036_canOverrun : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f037_firmware : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f038_eeprom : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f039_watchdogReset : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f040_memoryError : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f041_spiOpen : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f042_spiRead : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f043_absMIA : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f044_diMIA : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f045_gtwMIA : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f046_sccmMIA : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f047_epbmMIA : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f048_mcuMIA : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f049_espMIA : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f050_resetRequired : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f051_epbNotApplied : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f052_epbProblem : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f053_epbNotReleased : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f054_severeShortApply : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f055_stackOverflow : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f056_12vOv : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f057_12vUv : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f058_5vLost : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f059_battMismatch : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f060_maxCycles1 : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f061_maxCycles2 : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f062_diGearInvld : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f063_parkWhlSpeed : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_f064_EPBMTimeout : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 788 ID314EPB_alertMatrix2: 8 ANY
+ SG_ EPB_w001_leftEncIntrpt : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w002_leftIdleOc : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w003_leftEncIrrational : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w004_leftEncoderSna : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w005_leftOc : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w006_leftUc : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w007_leftEndStop : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w008_leftShortApply : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w009_leftNShort : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w010_leftPShort : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w011_leftNOpen : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w012_leftPOpen : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w013_leftEnaStuckHigh : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w014_leftEnaStuckLow : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w015_leftDriveDuration : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w016_leftPHalfBridge : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w017_leftNHalfBridge : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w018_leftNvOv : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w019_leftNvUv : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w020_leftPvOv : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w021_leftPvUv : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w022_leftSubstateErr : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w023_leftFirstShortApply : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w024_motorShortedReleaseL : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w025_motorShortedApplyL : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w026_noCurrentCalL : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w027_spuriousEncIntL : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w028_reqStateErr : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w029_stateErr : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w030_interProcSpi : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w031_chgMIA : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w032_canDisabled : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w033_canHardware : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w034_canData : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w035_canErr : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w036_canOverrun : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w037_firmware : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w038_eeprom : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w039_watchdogReset : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w040_memoryError : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w041_spiOpen : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w042_spiRead : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w043_absMIA : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w044_diMIA : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w045_gtwMIA : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w046_sccmMIA : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w047_epbmMIA : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w048_mcuMIA : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w049_espMIA : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w050_resetRequired : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w051_epbNotApplied : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w052_epbProblem : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w053_epbNotReleased : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w054_severeShortApply : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w055_stackOverflow : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w056_12vOv : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w057_12vUv : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w058_5vLost : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w059_battMismatch : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w060_maxCycles1 : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w061_maxCycles2 : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w062_diGearInvld : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w063_parkWhlSpeed : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ EPB_w064_EPBMTimeout : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 807 ID327CHGPH_1_userMatrix: 8 ANY
+ SG_ CHGPH_1_u001_LineImpedanceHigh : 0|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u002_LineImpedanceTooHig : 1|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u003_chargeThermalLimit : 2|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u004_wallPowerRemoval : 3|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u005_proxLatchedNoPilot : 4|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u006_latchDownProxLatche : 5|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u007_chargeCableFault : 6|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u008_cableNotLockedILimi : 7|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u009_FCHardwareNotInstal : 8|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u010_BadChargeCable : 9|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH_1_u011_cpLatchLeverMoved : 10|1@1+ (1,0) [0|1] ""  CHGVI
+
+BO_ 811 ID32BCHGPH3_userMatrix: 8 ANY
+ SG_ CHGPH3_u001_LineImpedanceHigh : 0|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u002_LineImpedanceTooHigh : 1|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u003_chargeThermalLimit : 2|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u004_wallPowerRemoval : 3|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u005_proxLatchedNoPilot : 4|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u006_latchDownProxLatched : 5|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u007_chargeCableFault : 6|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u008_cableNotLockedILimit : 7|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u009_FCHardwareNotInstall : 8|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u010_BadChargeCable : 9|1@1+ (1,0) [0|1] ""  CHGVI
+ SG_ CHGPH3_u011_cpLatchLeverMoved : 10|1@1+ (1,0) [0|1] ""  CHGVI
+
+BO_ 812 ID32CCHG_userMatrix: 8 ANY
+ SG_ CHG_u001_LineImpedanceHigh : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u002_LineImpedanceTooHigh : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u003_chargeThermalLimit : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u004_wallPowerRemoval : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u005_proxLatchedNoPilot : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u006_latchDownProxLatched : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u007_chargeCableFault : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u008_cableNotLockedILimited : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u009_FCHardwareNotInstalled : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u010_BadChargeCable : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u011_cpLatchLeverMoved : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u012_PilotCurrentReduced : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u013_chargeStoppedNoPilot : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u014_connectorFault : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_u015_FCdisabled : 14|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 850 ID352BMS_alertMatrix2: 8 ANY
+ SG_ BMS_f065_SW_Brick_Low_Capacity : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f066_SW_High_Brick_Imp : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f067_SW_Low_Coolnt_Flow_Rate : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f068_SW_Low_SOC : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f069_SW_Low_Power : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f070_SW_Iso_Fast_Flood : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f071_SW_SM_TransCon_Not_Met : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f072_SW_Unexpctd_Ctr_Bhvr : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f073_SW_Unexpctd_HV_Sys_Bhvr : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f074_SW_Charging : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f075_SW_Heater_Temp_Sensor : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f076_SW_Manifold_Temp_Sensor : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f077_SW_Charger_Regulation : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f078_SW_Heater_Over_Temp : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f079_SW_Ctr_Pwr_Interrupted : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f080_SW_Int_HV_Disconnect : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f081_SW_Liquid_Sensor_MIA : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f082_SW_BMS_MIA : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f083_SW_PacMan : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f084_SW_Pack_Imbalance : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f085_SW_Prechg_Too_Slow : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f086_SW_Not_Ok_To_Precharge : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f087_SW_Prechg_Too_Fast : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f088_SW_DTC : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f089_SW_THC_MIA : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f090_SW_GTW_Msg_Latency : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f091_RESERVED_W169_FC_SW_1 : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f092_RESERVED_W169_FC_SW_2 : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f093_SW_FastChg_Problem : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f094_SW_Drive_Inverter_MIA : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f095_SW_FastChg_Regulation : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f096_SW_Fast_Charger_MIA : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f097_HW_BMB_Under_Voltage : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f098_HW_BMB_Over_Voltage : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f099_SW_BMB_Communication : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f100_HW_BMB_Reset : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f101_HW_BMB_Over_Temperature : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f102_HW_BMB_Thermal_Shutdown : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f103_HW_BMB_Memory_Parity : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f104_HW_BMB_Enumeration : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f105_SW_One_Module_Tsense : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f106_SW_All_Module_Tsense : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f107_SW_Cell_Voltage_Sensor : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f108_HW_BMB_Alarm_Self_Test : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f109_SW_Bleed_Resistor : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f110_SW_Module_Vsense : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f111_SW_BMB_ADC_ : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f112_SW_Pos_Contactor_ANC : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f113_SW_Neg_Contactor_ANC : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f114_SW_FC_Contactors : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f115_SW_Neg_Contactor_FC : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f116_SW_BusV_Not_Reducing_FC : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f117_SW_Delta_SOC_Weak_Short : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f118_SW_DC_Link_Voltage_ANC : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f119_SW_DC_Link_Voltage_FC : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f120_SW_Moisture_CtrlSys : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f121_SW_BMS_PCB_HumiditySens : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f122_SW_BMS_PCB_Temp_Sensor : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f123_SW_Internal_Isolation : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f124_SW_BMB_Comm_Integrity : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f125_SW_BMS_Ctr_Curr_Sensor : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f126_HW_BMS_Blind_Mate : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f127_SW_CPLD_CRC : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_f128_SW_MIL_DTC_set : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 876 ID36CCHG_faultMatrix1: 8 ANY
+ SG_ CHG_f001_hwBuck : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f002_hwBoost : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f003_hwBiasBoost : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f004_hwBiasBuck : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f005_hwXfrmrOC : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f006_hwBoost1OC : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f007_hwBoost2OC : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f008_hwThermal1 : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f009_hwFCWeld : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f010_hwIllegalFCRequest : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f011_hwVInOV : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f012_hwFastChargeDriver : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f013_hwIllegalInletRequest : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f014_hwThermal2 : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f015_hwAntispark : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f016_hwVOutOV : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f017_hwIntermediateBus : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f018_hwLineOC : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f019_hwIBatOC : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f020_hwHVIL : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f021_15V : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f022_hw12VUV : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f023_hwReset : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f024_VLineOVPk : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f025_VLineUV : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f026_VOutOV : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f027_VOutUV : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f028_igbtOT : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f029_ambientOT : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f030_VLineFreqOF : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f031_VLineFreqUF : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f032_pllSyncLoss : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f033_pilotFaulted : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f034_swHVIL : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f035_pilotRationality : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f036_HVJB_disconnected : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f037_recOT : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f038_buckOT : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f039_12V : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f040_lostCommsGTW : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f041_lostCommsBMS : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f042_lostCommsCP : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f043_canRationality : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f044_lostCommsVI : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f045_invalidState : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f046_lostCommsPLC : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f047_HVJB_groundLoss : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f048_FCWeldCheckState : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f049_invalidChargeReq : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f050_invalidStateChng : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f051_FCStateFault : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f052_memoryError : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f053_networkManagement : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f054_interruptTime : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f055_VLineDischarge : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f056_5VPower : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f057_VLineOV : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f058_watchdogreset : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f059_SWCANError : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f060_FCCntrVcheck : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f061_FCAuxCntrRationality : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f062_FCPosCntrWelded : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f063_FCNegCntrWelded : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_f064_prechargeRelayWelded : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 882 ID372BMS_alertMatrix5: 8 ANY
+ SG_ BMS_w065_SW_Brick_Low_Capacity : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w066_SW_High_Brick_Imp : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w067_SW_Low_Coolnt_Flow_Rate : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w068_SW_Low_SOC : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w069_SW_Low_Power : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w070_SW_Iso_Fast_Flood : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w071_SW_SM_TransCon_Not_Met : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w072_SW_Unexpctd_Ctr_Bhvr : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w073_SW_Unexpctd_HV_Sys_Bhvr : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w074_SW_Charging : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w075_SW_Heater_Temp_Sensor : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w076_SW_Manifold_Temp_Sensor : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w077_SW_Charger_Regulation : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w078_SW_Heater_Over_Temp : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w079_SW_Ctr_Pwr_Interrupted : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w080_SW_Int_HV_Disconnect : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w081_SW_Liquid_Sensor_MIA : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w082_SW_BMS_MIA : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w083_SW_PacMan : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w084_SW_Pack_Imbalance : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w085_SW_Prechg_Too_Slow : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w086_SW_Not_Ok_To_Precharge : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w087_SW_Prechg_Too_Fast : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w088_SW_DTC : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w089_SW_THC_MIA : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w090_SW_GTW_Msg_Latency : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w091_RESERVED_W169_FC_SW_1 : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w092_RESERVED_W169_FC_SW_2 : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w093_SW_FastChg_Problem : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w094_SW_Drive_Inverter_MIA : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w095_SW_FastChg_Regulation : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w096_SW_Fast_Charger_MIA : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w097_HW_BMB_Under_Voltage : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w098_HW_BMB_Over_Voltage : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w099_SW_BMB_Communication : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w100_HW_BMB_Reset : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w101_HW_BMB_Over_Temperature : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w102_HW_BMB_Thermal_Shutdown : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w103_HW_BMB_Memory_Parity : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w104_HW_BMB_Enumeration : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w105_SW_One_Module_Tsense : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w106_SW_All_Module_Tsense : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w107_SW_Cell_Voltage_Sensor : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w108_HW_BMB_Alarm_Self_Test : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w109_SW_Bleed_Resistor : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w110_SW_Module_Vsense : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w111_SW_BMB_ADC_ : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w112_SW_Pos_Contactor_ANC : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w113_SW_Neg_Contactor_ANC : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w114_SW_FC_Contactors : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w115_SW_Neg_Contactor_FC : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w116_SW_BusV_Not_Reducing_FC : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w117_SW_Delta_SOC_Weak_Short : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w118_SW_DC_Link_Voltage_ANC : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w119_SW_DC_Link_Voltage_FC : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w120_SW_Moisture_CtrlSys : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w121_SW_BMS_PCB_HumiditySens : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w122_SW_BMS_PCB_Temp_Sensor : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w123_SW_Internal_Isolation : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w124_SW_BMB_Comm_Integrity : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w125_SW_BMS_Ctr_Curr_Sensor : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w126_HW_BMS_Blind_Mate : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w127_SW_CPLD_CRC : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ BMS_w128_SW_MIL_DTC_set : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 901 ID385ESP_offsets: 6 ANY
+ SG_ ESP_latAccelOffsetComp : 0|8@1+ (0.02,-2.25) [-2.25|2.25] "m/s^2" Vector__XXX
+ SG_ ESP_longAccelOffsetComp : 8|8@1+ (0.02,-2.25) [-2.25|2.25] "m/s^2" Vector__XXX
+ SG_ ESP_yawrateOffsetComp : 16|9@1+ (0.000976563,-0.24) [-0.24|0.24] "rad/s" Vector__XXX
+ SG_ ESP_masterCylOffsetComp : 25|7@1+ (0.25,-16) [-16|15.75] "bar"  DI
+ SG_ ESP_offsetsCounter : 32|4@1+ (1,0) [0|15] ""  DI
+ SG_ ESP_offsetsChecksum : 40|8@1+ (1,0) [0|255] ""  DI
+
+BO_ 949 ID3B5ESP_dtcMatrix: 8 ANY
+ SG_ ESP_dtcIndex M : 0|8@1+ (1,0) [0|255] ""  GTW
+ SG_ ESP_d000_absPumpMotorControl m0 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d001_wssFLLineGnd m0 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d002_wssFLLineHigh m0 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d003_wssFLLineUndef m0 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d004_wssFLOutOfRange m0 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d005_wssFLSignalMissing m0 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d006_wssFLWrongSen m0 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d007_wssFLPlausibility m0 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d008_wssFAWrongMounting m0 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d009_wssFLAirGap m0 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d010_wssFLSupGnd m0 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d011_wssTstFLFld m0 : 30|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d012_wssFRLineGnd m0 : 32|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d013_wssFRLineHigh m0 : 34|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d014_wssFRLineUndef m0 : 36|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d015_wssFROutOfRange m0 : 38|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d016_wssFRSignalMissing m0 : 40|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d017_wssFRWrongSen m0 : 42|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d018_wssFRPlausibility m0 : 44|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d019_wssMonWheelDirFR m0 : 46|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d020_wssFRAirGap m0 : 48|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d021_wssFRSupGnd m0 : 50|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d022_wssTstFRFld m0 : 52|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d023_wssRLLineGnd m0 : 54|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d024_wssRLLineHigh m0 : 56|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d025_wssRLLineUndef m0 : 58|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d026_wssRLOutOfRange m0 : 60|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d027_wssRLSignalMissing m0 : 62|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d028_wssRLWrongSen m1 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d029_wssRLPlausibility m1 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d030_wssRAWrongMounting m1 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d031_wssRLAirGap m1 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d032_wssRLSupGnd m1 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d033_wssTstRLFld m1 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d034_wssRRLineGnd m1 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d035_wssRRLineHigh m1 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d036_wssRRLineUndef m1 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d037_wssRROutOfRange m1 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d038_wssRRSignalMissing m1 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d039_wssRRWrongSen m1 : 30|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d040_wssRRPlausibility m1 : 32|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d041_wssMonWheelDirRR m1 : 34|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d042_wssRRAirGap m1 : 36|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d043_wssRRSupGnd m1 : 38|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d044_wssTstRRFld m1 : 40|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d045_wssGeneralFault m1 : 42|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d046_brakeSwitchStuckHigh m1 : 44|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d047_blsStatusInvd m1 : 46|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d048_brakeSwitchPlausib m1 : 48|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d049_pressSenMc1Line m1 : 50|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d050_acmPsOfstMc1 m1 : 52|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d051_acmPsTstpulseMc1 m1 : 54|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d052_comSclLowBrakeFluid m1 : 56|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d053_sasMonConstSig m1 : 58|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d054_sasMonOfst m1 : 60|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d055_sasPlausibility m1 : 62|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d056_aySensorFault m2 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d057_aysMonRange m2 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d058_aysOffset m2 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d059_aysPlaus m2 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d060_axSensorFault m2 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d061_axsMonRange m2 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d062_axOffsTooLarge m2 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d063_axSensorPlaus m2 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d064_yawSensorFault m2 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d065_yawSensorPlaus m2 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d066_absVdcContControl m2 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d067_undervoltage m2 : 30|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d068_overvoltage m2 : 32|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d069_memoryFault m2 : 34|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d070_ecuInternalGeneric m2 : 36|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d071_ecuInternalEcu m2 : 38|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d072_valveGeneric m2 : 40|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d073_valveAvFaults m2 : 42|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d074_valveEvFaults m2 : 44|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d075_valveHsvFaults m2 : 46|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d076_valveUsvFaults m2 : 48|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d077_refNotInitInTime m2 : 50|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d078_acmBtmOheatBraking m2 : 52|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d079_varCodeEeprom m2 : 54|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d080_reverseGearPlaus m2 : 56|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d081_comSclVinAllZeroFF m2 : 58|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d082_comSclVip405HsImpVin m2 : 60|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d083_comSclVip405HsDtCrpt m2 : 62|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d084_comSclVip405HsTout m3 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d085_rollerBenchActv m3 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d086_network0 m3 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d087_network1 m3 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d088_comMotorTOut m3 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d089_comDrsTxTOut m3 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d090_comSclStwAnglhpTout m3 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d091_comSclEpbStatusTout m3 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d092_comIbEsptTOut m3 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d093_comSclBdyStatusTout m3 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d094_comSclGtwEsp1Tout m3 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d095_comSclGtwOdoTout m3 : 30|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d096_comSclGtwCarCfgTout m3 : 32|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d097_comMotorCrpt m3 : 34|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d098_comMotorMsgCount m3 : 36|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d099_comMotorInvalidSig m3 : 38|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d100_comSclEpbStatusCrpt m3 : 40|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d101_comIbEspCrpt m3 : 42|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d102_comIbEspMsgCount m3 : 44|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d103_sclIbEspInvalidSig m3 : 46|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d104_comSclBdyStatusCrpt m3 : 48|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d105_comStwAnglHpCrpt m3 : 50|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d106_comStwAnglHpMsgCount m3 : 52|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d107_comSasInvalidSig m3 : 54|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d108_comDrsTxCrpt m3 : 56|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d109_sclMm3InvalidSig m3 : 58|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d110_comGtwEsp1Crpt m3 : 60|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d111_comSclGtwEsp1CntFlt m3 : 62|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d112_comSclGtwOdoDtCrpt m4 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d113_comSclGtwCrCfgDtCrpt m4 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d114_teslaChassisTypeSna m4 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d115_varPlatCalMismtch m4 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d116_ptsBlsStatusInvd m4 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d117_comSclBdwReqInvalid m4 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d118_rcmInvalidAx m4 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d119_rcmInvalidAy m4 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d120_rcmInvalidYaw m4 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d121_rcmInvalidFrame1 m4 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d122_rcmInvalidFrame2 m4 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d123_rcmLostComm m4 : 30|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d124_rcmIncompleteSensInfo m4 : 32|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d125_rcmSerialNumMismatch m4 : 34|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d126_rcmWrongSensorConfig m4 : 36|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d127_rcmInvalidCalibration m4 : 38|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d128_comSclPmState2TOut m4 : 40|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d129_sclBdwReqActiveInvd m4 : 42|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d130_comPmState2Crpt m4 : 44|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d131_comSclPmState2CntFlt m4 : 46|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d132_sclPmEbrCmdStateInvd m4 : 48|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d133_acmVsSignalPlaus m5 : 8|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d134_sasMonRange m5 : 10|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d135_sasMonGrad m5 : 12|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d136_yrsSignalOutOfRange m5 : 14|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d137_yrsMonGrad m5 : 16|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d138_yrsOffsetTooLarge m5 : 18|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d139_evpSigPlausibility m5 : 20|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d140_evpVacSigLow m5 : 22|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d141_vacSensorElectFail m5 : 24|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d142_canCommGeneral m5 : 26|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d143_mcuChassisContrDtCrpt m5 : 28|2@1+ (1,0) [0|3] ""  GTW
+ SG_ ESP_d144_mcuChassisContrTout m5 : 30|2@1+ (1,0) [0|3] ""  GTW
+
+BO_ 952 ID3B8MCU_tpmsC: 8 ANY
+ SG_ MCU_setRcpFront : 16|8@1+ (0.025,0) [0|6.375] "bar"  TPMS
+ SG_ MCU_setRcpRear : 24|8@1+ (0.025,0) [0|6.375] "bar"  TPMS
+
+BO_ 971 ID3CBCHGSPH3_warningMatrix1: 8 ANY
+ SG_ CHGSPH3_w001_hwBuck : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w002_hwBoost : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w003_hwBiasBoost : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w004_hwBiasBuck : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w005_hwXfrmrOC : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w006_hwBoost1OC : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w007_hwBoost2OC : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w008_hwThermal1 : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w009_hwFCWeld : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w010_hwIllegalFCRequest : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w011_hwVInOV : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w012_hwFastChargeDriver : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w013_hwIllegalInletReque : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w014_hwThermal2 : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w015_hwAntispark : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w016_hwVOutOV : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w017_hwIntermediateBus : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w018_hwLineOC : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w019_hwIBatOC : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w020_hwHVIL : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w021_15V : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w022_hw12VUV : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w023_hwReset : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w024_VLineOVPk : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w025_VLineUV : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w026_VOutOV : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w027_VOutUV : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w028_igbtOT : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w029_ambientOT : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w030_VLineFreqOF : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w031_VLineFreqUF : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w032_pllSyncLoss : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w033_pilotFaulted : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w034_swHVIL : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w035_pilotRationality : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w036_unused : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w037_recOT : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w038_buckOT : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w039_12V : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w040_lostCommsGTW : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w041_lostCommsBMS : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w042_lostCommsCP : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w043_canRationality : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w044_lostCommsVI : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w045_invalidState : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w046_lostCommsPLC : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w047_HVJB_groundLoss : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w048_FCWeldCheckState : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w049_invalidChargeReq : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w050_invalidStateChng : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w051_FCStateFault : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w052_memoryError : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w053_networkManagement : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w054_interruptTime : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w055_VLineDischarge : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w056_5VPower : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w057_VLineOV : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w058_watchdogreset : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w059_SWCANError : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w060_FCCntrVcheck : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w061_FCAuxCntrRationalit : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w062_FCPosCntrWelded : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w063_FCNegCntrWelded : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w064_prechargeRelayWelde : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 987 ID3DBCHGSPH3_warningMatrix2: 8 ANY
+ SG_ CHGSPH3_w065_FCCntrRationalitych : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w066_unexpectedVintBehav : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w067_line2OV : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w068_heatsinkTempSlope : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w069_lineDvdtLow : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w070_inputVoltMismatch : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w071_chargeThermalLimit : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w072_assertion : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w073_unexpectedVoutBehav : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w074_cpldFaulted : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w075_stateTransitionDeni : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w076_iLineOCPk : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w077_iLineOCRMS : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w078_boostPrechargeFail : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w079_GFCI : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w080_vIntOutofRange : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w081_iacRegulation : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w082_vIntRegulation : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w083_allPhasesFaulted : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w084_vOutRegulation : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w085_adcReference : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w086_CPLDInhibEVSEAccept : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w087_inputRelayRationalt : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w088_lostCommsChgrly : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w089_iLineRationality : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w090_vLineRationality : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w091_proximityRationalit : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w092_vOutRationality : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w093_vIntRationality : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w094_igbtTempRationality : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w095_htsinkTempRationali : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w096_ambientTempRational : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w097_hvilRationality : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w098_iOutRationality : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w099_noFlowDetected : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w100_hw15VUV : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w101_lostCommsPhase : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w102_lostCommsMaster : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w103_lostCommsSlave : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w104_magneticsOT : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w105_magTempRationality : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w106_gfciRationality : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w107_cpldRationality : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w108_cpCoverOpen : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w109_resetAttemptInEnabl : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w110_busOff : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w111_AttemptToFastCharge : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w112_packConfig : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w113_eepromError : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w114_phEnRationality : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w115_chargerConfig : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w116_HVJBOT : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w117_HVJBOTFault : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w118_VDiffHwRationality : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w119_unused : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w120_unused : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w121_unused : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w122_dioRationality : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w123_liveCableDisconnect : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w124_ph3VersionMismatch : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w125_unused : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w126_allPhasesMIA : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w127_hvCableBadPolarity : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH3_w128_unused : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1001 ID3E9CHGSPH2_faultMatrix1: 8 ANY
+ SG_ CHGSPH2_f001_hwBuck : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f002_hwBoost : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f003_hwBiasBoost : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f004_hwBiasBuck : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f005_hwXfrmrOC : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f006_hwBoost1OC : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f007_hwBoost2OC : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f008_hwThermal1 : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f009_hwFCWeld : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f010_hwIllegalFCRequest : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f011_hwVInOV : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f012_hwFastChargeDriver : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f013_hwIllegalInletReque : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f014_hwThermal2 : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f015_hwAntispark : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f016_hwVOutOV : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f017_hwIntermediateBus : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f018_hwLineOC : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f019_hwIBatOC : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f020_hwHVIL : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f021_15V : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f022_hw12VUV : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f023_hwReset : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f024_VLineOVPk : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f025_VLineUV : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f026_VOutOV : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f027_VOutUV : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f028_igbtOT : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f029_ambientOT : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f030_VLineFreqOF : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f031_VLineFreqUF : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f032_pllSyncLoss : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f033_pilotFaulted : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f034_swHVIL : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f035_pilotRationality : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f036_unused : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f037_recOT : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f038_buckOT : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f039_12V : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f040_lostCommsGTW : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f041_lostCommsBMS : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f042_lostCommsCP : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f043_canRationality : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f044_lostCommsVI : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f045_invalidState : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f046_lostCommsPLC : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f047_HVJB_groundLoss : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f048_FCWeldCheckState : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f049_invalidChargeReq : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f050_invalidStateChng : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f051_FCStateFault : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f052_memoryError : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f053_networkManagement : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f054_interruptTime : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f055_VLineDischarge : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f056_5VPower : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f057_VLineOV : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f058_watchdogreset : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f059_SWCANError : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f060_FCCntrVcheck : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f061_FCAuxCntrRationalit : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f062_FCPosCntrWelded : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f063_FCNegCntrWelded : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f064_prechargeRelayWelde : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1017 ID3F9CHGSPH2_faultMatrix2: 8 ANY
+ SG_ CHGSPH2_f065_FCCntrRationalitych : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f066_unexpectedVintBehav : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f067_line2OV : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f068_heatsinkTempSlope : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f069_lineDvdtLow : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f070_inputVoltMismatch : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f071_chargeThermalLimit : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f072_assertion : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f073_unexpectedVoutBehav : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f074_cpldFaulted : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f075_stateTransitionDeni : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f076_iLineOCPk : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f077_iLineOCRMS : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f078_boostPrechargeFail : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f079_GFCI : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f080_vIntOutofRange : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f081_iacRegulation : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f082_vIntRegulation : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f083_allPhasesFaulted : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f084_vOutRegulation : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f085_adcReference : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f086_CPLDInhibEVSEAccept : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f087_inputRelayRationalt : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f088_lostCommsChgrly : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f089_iLineRationality : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f090_vLineRationality : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f091_proximityRationalit : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f092_vOutRationality : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f093_vIntRationality : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f094_igbtTempRationality : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f095_htsinkTempRationali : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f096_ambientTempRational : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f097_hvilRationality : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f098_iOutRationality : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f099_noFlowDetected : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f100_hw15VUV : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f101_lostCommsPhase : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f102_lostCommsMaster : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f103_lostCommsSlave : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f104_magneticsOT : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f105_magTempRationality : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f106_gfciRationality : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f107_cpldRationality : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f108_cpCoverOpen : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f109_resetAttemptInEnabl : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f110_busOff : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f111_AttemptToFastCharge : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f112_packConfig : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f113_eepromError : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f114_phEnRationality : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f115_chargerConfig : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f116_HVJBOT : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f117_HVJBOTFault : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f118_VDiffHwRationality : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f119_unused : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f120_unused : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f121_unused : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f122_dioRationality : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f123_liveCableDisconnect : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f124_ph3VersionMismatch : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f125_unused : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f126_allPhasesMIA : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f127_hvCableBadPolarity : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHGSPH2_f128_unused : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1020 ID3FCCHGS_faultMatrix2: 8 ANY
+ SG_ CHGS_f065_FCCntrRationalitycheck : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f066_unexpectedVintBehavior : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f067_line2OV : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f068_heatsinkTempSlope : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f069_lineDvdtLow : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f070_inputVoltMismatch : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f071_chargeThermalLimit : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f072_assertion : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f073_unexpectedVoutBehavior : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f074_cpldFaulted : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f075_stateTransitionDenied : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f076_iLineOCPk : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f077_iLineOCRMS : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f078_boostPrechargeFail : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f079_GFCI : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f080_vIntOutofRange : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f081_iacRegulation : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f082_vIntRegulation : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f083_allPhasesFaulted : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f084_vOutRegulation : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f085_adcReference : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f086_CPLDInhibEVSEAccept : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f087_inputRelayRationalty : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f088_lostCommsChgrly : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f089_iLineRationality : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f090_vLineRationality : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f091_proximityRationality : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f092_vOutRationality : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f093_vIntRationality : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f094_igbtTempRationality : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f095_htsinkTempRationality : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f096_ambientTempRationality : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f097_hvilRationality : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f098_iOutRationality : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f099_noFlowDetected : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f100_hw15VUV : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f101_lostCommsPhase : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f102_lostCommsMaster : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f103_lostCommsSlave : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f104_magneticsOT : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f105_magTempRationality : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f106_gfciRationality : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f107_cpldRationality : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f108_cpCoverOpen : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f109_resetAttemptInEnable : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f110_busOff : 45|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f111_AttemptToFastCharge : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f112_packConfig : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f113_eepromError : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f114_phEnRationality : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f115_chargerConfig : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f116_HVJBOT : 51|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f117_HVJBOTFault : 52|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f118_VDiffHwRationality : 53|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f119_FCNotClosed : 54|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f120_unused : 55|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f121_crashDetected : 56|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f122_dioRationality : 57|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f123_liveCableDisconnect : 58|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f124_ph3VersionMismatch : 59|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f125_leakageTestFailure : 60|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f126_allPhasesMIA : 61|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f127_hvCableBadPolarity : 62|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHGS_f128_unused : 63|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 1036 ID40CCHG_ptNm: 1 ANY
+ SG_ CHG_nmGoingToSleep : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_nmWakeUpBus : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ CHG_nmWakeUpReason : 2|2@1+ (1,0) [0|3] ""  GTW
+ SG_ CHG_nmKeepAwakeReason : 4|4@1+ (1,0) [0|15] ""  GTW
+
+BO_ 1129 ID469APP_warningMatrix4: 8 ANY
+ SG_ APP_w257_brakeJerkEvent : 0|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w258_aebEvent : 1|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w259_aebOverrideEvent : 2|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w260_collisionWarningEvent : 3|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w261_pcieHardwareErrors : 4|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w262_apeCalibMode : 5|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w263_lssAbort : 6|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w264_lssFault : 7|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w265_drvOnNavUnavailable : 8|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w266_visionScheduleFallback : 9|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w267_benchtopEcu : 10|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w268_backupCamExtNotCal : 11|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w269_autopilotLimited : 12|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w270_blindspotRestricted : 13|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w271_laneChangeAborted : 14|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w272_laneChangeUnavailable : 15|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w273_lssEvent : 16|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w274_mainCameraStreamErr : 17|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w275_narrowCameraStreamErr : 18|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w276_fisheyeCameraStreamErr : 19|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w277_lPillarCameraStreamErr : 20|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w278_rPillarCameraStreamErr : 21|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w279_lRepeatCameraStreamErr : 22|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w280_rRepeatCameraStreamErr : 23|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w281_backupCameraStreamErr : 24|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w282_selfieCameraStreamErr : 25|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w283_enhancedSummonAbort : 26|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w284_gpsAntennaDisconnected : 27|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w285_gpsFaultReset : 28|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w286_gpsComIssue : 29|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w287_gpsFusionStatus : 30|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w288_trafficLightWarning : 31|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w289_dramCorrEccErrors : 32|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w290_dramUncorrEccErrors : 33|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w291_stopSignWarning : 34|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w292_vcseatMIA : 35|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w293_mainCameraSyncFailed : 36|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w294_narrowCameraSyncFailed : 37|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w295_fisheyeCameraSyncFailed : 38|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w296_lPillarCameraSyncFailed : 39|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w297_rPillarCameraSyncFailed : 40|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w298_lRepeatCameraSyncFailed : 41|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w299_rRepeatCameraSyncFailed : 42|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w300_backupCameraSyncFailed : 43|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w301_selfieCameraSyncFailed : 44|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w303_imuIrational : 46|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w304_lssCamBlockedStatus : 47|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w305_lssCamStreamExit : 48|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w306_lssUltrasonicsBlocked : 49|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w307_lssTurnSignalFault : 50|1@1+ (1,0) [0|1] ""  GTW
+ SG_ APP_w309_selfieDisabledOnCar : 52|1@1+ (1,0) [0|1] ""  GTW
+
+BO_ 1335 ID537CHGPH_1_info: 8 ANY
+ SG_ CHGPH_1_infoIndex M : 0|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoBuildType m10 : 8|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoBuildConfigID m10 : 16|16@1+ (1,0) [0|65535] ""  CHGVI
+ SG_ CHGPH_1_infoHardwareID m10 : 32|16@1+ (1,0) [0|65535] ""  CHGVI
+ SG_ CHGPH_1_infoComponentID m10 : 48|16@1+ (1,0) [0|65535] ""  CHGVI
+ SG_ CHGPH_1_infoPcbaID m11 : 16|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoAssemblyID m11 : 24|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoUsageID m11 : 32|16@1+ (1,0) [0|65535] ""  CHGVI
+ SG_ CHGPH_1_infoSubUsageID m11 : 48|16@1+ (1,0) [0|65535] ""  CHGVI
+ SG_ CHGPH_1_infoApplicationCRC m13 : 32|32@1+ (1,0) [0|4294967295] ""  CHGVI
+ SG_ CHGPH_1_infoBootloaderSvnRevisio m14 : 8|24@1+ (1,0) [0|16777215] ""  CHGVI
+ SG_ CHGPH_1_infoBootloaderCRC m15 : 32|32@1+ (1,0) [0|4294967295] ""  CHGVI
+ SG_ CHGPH_1_infoCPLDVersionMajor m16 : 16|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoCPLDVersionMinor m16 : 24|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoAppGitHashBytes m17 : 8|56@1+ (1,0) [0|72057594037927935] ""  CHGVI
+ SG_ CHGPH_1_infoBootGitHashBytes m18 : 8|56@1+ (1,0) [0|72057594037927935] ""  CHGVI
+ SG_ CHGPH_1_infoPlatformType m19 : 8|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoMajorVersion m19 : 16|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoBranchOrigin m19 : 24|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoMaturity m19 : 32|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoHardwareRevision m19 : 40|8@1+ (1,0) [0|255] ""  CHGVI
+ SG_ CHGPH_1_infoBootUdsProtoVersion m20 : 8|8@1+ (1,0) [0|255] ""  CHGVI
+
+BO_ 1448 ID5A8BCS2R_restraintStatus: 8 ANY
+ SG_ BCS2R_3RowBuckleStatus : 7|2@0+ (1,0) [0|3] ""  RCM
+ SG_ BCS2R_3RowOccupancyStatus : 5|2@0+ (1,0) [0|3] ""  RCM
+ SG_ BCS2R_2RowBuckleStatus : 3|2@0+ (1,0) [0|3] ""  RCM
+ SG_ BCS2R_2RowOccupancyStatus : 1|2@0+ (1,0) [0|3] ""  RCM
+ SG_ BCS2R_2RSeatBeltReminderChime : 14|3@0+ (1,0) [0|5] "" Vector__XXX
+ SG_ BCS2R_3RChimeTelltaleRequest : 11|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCS2R_2RChimeTelltaleRequest : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCS2R_3RSeatBeltReminderChime : 18|3@0+ (1,0) [0|5] "" Vector__XXX
+ SG_ BCS2R_restraintStatusCounter : 51|4@0+ (1,0) [0|15] ""  RCM
+ SG_ BCS2R_restraintStatusChecksum : 63|8@0+ (1,0) [0|255] ""  RCM
+
+BO_ 1832 ID728GTW_warningMatrix1: 8 ANY
+ SG_ GTW_w008_RSR_CRS : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w007_RSR_LCRS : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w006_RSR_LLRS : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w005_RSR_ERS : 4|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w004_RSR_PORS : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w003_cantGetLogPoolEntry : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w002_cantWriteLogEntry : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w001_RSR_WDRS : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w016_chgVersionMismatch : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w015_cpVersionMismatch : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w014_diVersionMismatch : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w013_gtwVersionMismatch : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w012_bmsVersionMismatch : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w011_thcVersionMismatch : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w010_sdCardFailed : 9|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w024_chgsMia : 23|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w023_chgMia : 22|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w022_dcdcMia : 21|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w021_thcMia : 20|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w020_diMia : 19|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w019_bmsMia : 18|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w018_hvacLoadShed : 17|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w017_accLoadShed : 16|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w032_pdmMia : 31|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w031_lftMia : 30|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w030_ddmMia : 29|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w029_bdyMia : 28|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w028_chgsVersionMismatch : 27|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w027_epbMia : 26|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w026_ibsMia : 25|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w025_easMia : 24|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w040_msmMia : 39|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w039_sccmMia : 38|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w038_icMia : 37|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w037_espMia : 36|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w036_epasMia : 35|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w035_tunerMia : 34|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w034_sunMia : 33|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w033_secMia : 32|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w048_rightShMia : 47|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w047_leftShMia : 46|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w046_mcuMia : 45|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w045_rccmMia : 44|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w044_tpmsMia : 43|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w043_pmMia : 42|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w042_cpMia : 41|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w041_ptcMia : 40|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w056_chgPlatformMismatch : 55|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w055_cpPlatformMismatch : 54|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w054_diPlatformMismatch : 53|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w053_gtwPlatformMismatch : 52|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w052_bmsPlatformMismatch : 51|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w051_thcPlatformMismatch : 50|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w050_rvMirrorMia : 49|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w049_homelinkMia : 48|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w064_canOverrun : 63|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w063_unknownMsg : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w062_hvacRailOV : 61|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w061_hvacRailTooLow : 60|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w060_hvacRailNotOn : 59|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w059_stackOverflow : 58|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w058_stwMia : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w057_chgsPlatformMismatch : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1864 ID748GTW_userMatrix1: 8 ANY
+ SG_ GTW_u008_packSocTooLow : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u007_cabinOpen : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u006_cabinSocTooLow : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u005_dead12vBattery : 4|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u004_unusedFwMismatch : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u003_bmsPower : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u002_keyNotInside : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u001_chgCableConnected : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u014_carInNeutral : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u013_keyMissingInDrive : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u012_parkToCharge : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u011_replace12vBattery : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u015_displaysNotReady : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u010_low12VPower : 9|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u016_driveDisabled : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u009_notEnough12VForDrive : 8|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u017_carInShowroomMode : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u018_efusesNotReady : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u021_pinDisabledDrive : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u020_ccFWUpdate : 19|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u022_driveDisabledForUpdate : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_u019_overheatSocTooLow : 18|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1960 ID7A8GTW_warningMatrix4: 8 ANY
+ SG_ GTW_w200_chgsph2VersionMismatch : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w199_chgsph1VersionMismatch : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w195_chgph3VersionMismatch : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w194_chgph2VersionMismatch : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w193_chgph1VersionMismatch : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w207_debugTaskMismatch : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w206_parkAssistVersMismatch : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w201_chgsph3VersionMismatch : 8|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w216_assert : 23|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w215_rearRightShFailure : 22|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w214_rearCenterShFailure : 21|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w213_rearLeftShFailure : 20|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w212_rightShFailure : 19|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w211_leftShFailure : 18|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w224_msmProblem : 31|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w223_tunerDabVersionMismatch : 30|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w222_tpmsPressThrWriteFailed : 29|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w221_RSR_WDRS_SLEEP : 28|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w220_fileVersionMismatch : 27|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w219_ethRxOverflow : 26|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w218_airbagIndicator : 25|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w217_hlkCommError : 24|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w231_pmsVersionMismatch : 38|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w230_cmpMia : 37|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w229_cmpVersionMismatch : 36|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w226_airSuspVersionMismatch : 33|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w225_sdOrLogIssue : 32|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w240_ethRxSoftOverflow : 47|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w239_12VOvertemp : 46|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w238_ethernetReset : 45|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w237_caughtException : 44|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w235_tpmsEolIncomplete : 42|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w234_chBusErrors : 41|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w233_pmsMia : 40|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w248_bccenVersionMismatch : 55|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w247_tpmsVersionMismatch : 54|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w246_espCalVersionMismatch : 53|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w242_dasMia : 49|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w241_dasVersionMismatch : 48|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w253_radcVersionMismatch : 60|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w252_bcrearVersionMismatch : 59|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w251_bcrdmVersionMismatch : 58|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w250_bcfrontVersionMismatch : 57|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_w249_bcfdmVersionMismatch : 56|1@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1992 ID7C8GTW_faultMatrix5: 8 ANY
+ SG_ GTW_f259_radcPlatformMismatch : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f258_bcrearPlatformMismatch : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f257_bcrdmPlatformMismatch : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f272_chgrlyPlatformMismatch : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f267_ibstCalMismatch : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f266_ibstVersionMismatch : 9|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f280_bcrpmPlatformMismatch : 23|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f279_bcfpmVersionMismatch : 22|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f278_bcfpmPlatformMismatch : 21|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f288_bcfalcdPlatformMismatch : 31|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f286_bcs2rPlatformMismatch : 29|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f284_bcs2cPlatformMismatch : 27|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f282_bcs2lPlatformMismatch : 25|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f281_bcrpmVersionMismatch : 24|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f296_rcmVersionMismatch : 39|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f295_rcmConfigMismatch : 38|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f294_ibstHwCfgMismatch : 37|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f293_espHwCfgMismatch : 36|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f289_bcfalcdVersionMismatch : 32|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f298_rcmcalVersionMismatch : 41|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f320_airSuspPlatformMismatch : 63|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f317_bcfalcpVersionMismatch : 60|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ GTW_f316_bcfalcpPlatformMismatch : 59|1@0+ (1,0) [0|1] "" Vector__XXX
+
+
+
+
+CM_ SG_ 14 StW_AnglHP_Sens_Stat "High-precision steering-angle sensor status.";
+CM_ SG_ 14 StW_AnglHP_Sens_Id "High-precision steering-angle sensor identification.";
+CM_ SG_ 14 StW_AnglHP_Spd "High-precision steering-wheel angle rate (see SG_ scale).";
+CM_ SG_ 14 StW_AnglHP "High-precision steering-wheel angle (see SG_ scale).";
+CM_ SG_ 389 ESP_brakeTorqueQF "Qualifier for ESP per-wheel brake-torque estimates.";
+CM_ SG_ 389 ESP_brakeTorqueReR "ESP estimate of brake torque at the rear-right wheel (Nm).";
+CM_ SG_ 389 ESP_brakeTorqueReL "ESP estimate of brake torque at the rear-left wheel (Nm).";
+CM_ SG_ 389 ESP_brakeTorqueFrR "ESP estimate of brake torque at the front-right wheel (Nm).";
+CM_ SG_ 389 ESP_brakeTorqueFrL "ESP estimate of brake torque at the front-left wheel (Nm).";
+CM_ BO_ 518 "DI brake-traction-control request. High-rate idle traffic; unique payloads are usually counter/checksum only until BTC is active. Not present on 2021+ S/X the same way.";
+CM_ SG_ 518 DI_btcRequestActive_ReR "TRUE when DI is requesting BTC on rear-right.";
+CM_ SG_ 518 DI_btcRequestActive_FrL "TRUE when DI is requesting BTC on front-left.";
+CM_ SG_ 518 DI_btcRequestActive_ReL "TRUE when DI is requesting BTC on rear-left.";
+CM_ SG_ 518 DI_btcRequestActive_FrR "TRUE when DI is requesting BTC on front-right.";
+CM_ SG_ 518 DI_btcRequest_ReR "DI-requested rear-right brake torque for BTC (Nm).";
+CM_ SG_ 518 DI_btcRequest_ReL "DI-requested rear-left brake torque for BTC (Nm).";
+CM_ SG_ 518 DI_btcRequest_FrR "DI-requested front-right brake torque for BTC (Nm).";
+CM_ SG_ 518 DI_btcRequest_FrL "DI-requested front-left brake torque for BTC (Nm). Idle traffic is usually zero with only counter/checksum changing.";
+CM_ BO_ 523 "Charger phase-3 AC line status. Same idle behavior as other CHGPH lineStatus messages; gate currents on chargeEnabled.";
+CM_ SG_ 523 CHGPH3_outputCurrentCalibrating "TRUE while the charger is calibrating output current.";
+CM_ SG_ 523 CHGPH3_outputVoltageCalibrating "TRUE while the charger is calibrating output voltage.";
+CM_ SG_ 523 CHGPH3_inputCalibrating "TRUE while phase-3 charger input is calibrating internally.";
+CM_ SG_ 523 CHGPH3_currentIsAvailable "TRUE when charger phase is ready to supply current.";
+CM_ BO_ 524 "AC charger line status. lineCurrent/voltage valid when chargeEnabled; CHG_powerAvailable raw 2047 is SNA (decodes as 20.47 kW full-scale).";
+CM_ SG_ 524 CHG_lineCurrent "Line current measured at the charger input (A).";
+CM_ SG_ 524 CHG_powerAvailable "AC line power available (kW). Raw 2047 (11-bit all-ones) is SNA - often idle as 20.47 kW full-scale. Trust lineCurrent/inputVoltage when chargeEnabled.";
+CM_ SG_ 524 CHG_chargeEnabled "TRUE when the charger is enabled and ready to charge.";
+CM_ SG_ 524 CHG_inputVoltage "AC wall voltage measured at the charger input (V).";
+CM_ SG_ 539 CHGPH3_pllLocked "TRUE when the charger PLL is locked to the AC line.";
+CM_ SG_ 539 CHGPH3_pwmEnable "TRUE when charger PWMs are enabled.";
+CM_ SG_ 539 CHGPH3_preCharge "TRUE when the charger precharge relay is on (phase 3 path).";
+CM_ SG_ 568 WprSw6Posn "Wiper switch position (6-stage).";
+CM_ SG_ 568 StW_Sw15_Psd "Steering-wheel tip switch 15 pressed.";
+CM_ SG_ 568 StW_Sw14_Psd "Steering-wheel tip switch 14 pressed.";
+CM_ SG_ 568 StW_Sw13_Psd "Steering-wheel tip switch 13 pressed.";
+CM_ SG_ 568 StW_Sw12_Psd "Steering-wheel tip switch 12 pressed.";
+CM_ SG_ 568 StW_Sw11_Psd "Steering-wheel tip switch 11 pressed.";
+CM_ SG_ 568 StW_Sw10_Psd "Steering-wheel tip switch 10 pressed.";
+CM_ SG_ 568 StW_Sw09_Psd "Steering-wheel tip switch 9 pressed.";
+CM_ SG_ 568 StW_Sw08_Psd "Steering-wheel tip switch 8 pressed.";
+CM_ SG_ 568 StW_Sw07_Psd "Steering-wheel tip switch 7 pressed.";
+CM_ SG_ 568 StW_Sw06_Psd "Steering-wheel tip switch 6 pressed.";
+CM_ SG_ 568 StW_Sw05_Psd "Steering-wheel tip switch 5 pressed.";
+CM_ SG_ 568 StW_Sw04_Psd "Steering-wheel tip switch 4 pressed.";
+CM_ SG_ 568 StW_Sw03_Psd "Steering-wheel tip switch 3 pressed.";
+CM_ SG_ 568 StW_Sw02_Psd "Steering-wheel tip switch 2 pressed.";
+CM_ SG_ 568 StW_Sw01_Psd "Steering-wheel tip switch 1 pressed.";
+CM_ SG_ 568 StW_Sw00_Psd "Steering-wheel tip switch 0 pressed.";
+CM_ SG_ 568 StW_Cond_Psd "Steering-wheel conditioning control pressed.";
+CM_ SG_ 568 StW_Cond_Flt "Steering-wheel conditioning (heated/cooled) fault.";
+CM_ SG_ 568 StW_Lvr_Stat "Steering-column control-lever state.";
+CM_ SG_ 568 WprWash_R_Sw_Posn_V2 "Rear wiper/washer switch position.";
+CM_ SG_ 568 WprWashSw_Psd "Wiper/washer switch pressed.";
+CM_ SG_ 568 HiBmLvr_Stat "High-beam lever state.";
+CM_ SG_ 568 TurnIndLvr_Stat "Turn-indicator lever state.";
+CM_ SG_ 568 DTR_Dist_Rq "Distronic / ACC follow-distance request from the stalk.";
+CM_ SG_ 568 SpdCtrlLvrStat_Inv "TRUE when SpdCtrlLvr_Stat is invalid.";
+CM_ SG_ 568 VSL_Enbl_Rq "Request to enable the variable speed limiter.";
+CM_ SG_ 568 SpdCtrlLvr_Stat "Cruise / speed-control stalk position.";
+CM_ SG_ 665 CHGSPH2_pllLocked "TRUE when SPH2 charger PLL is locked to the AC line.";
+CM_ SG_ 665 CHGSPH2_pwmEnable "TRUE when SPH2 charger PWMs are enabled.";
+CM_ SG_ 665 CHGSPH2_preCharge "TRUE when the charger precharge relay is on (SPH2).";
+CM_ SG_ 700 CHGS_igbtTemperature "Slave charger internal/magnetic temperature (C).";
+CM_ SG_ 711 CHGSPH1_tempPercent "SPH1 charger temperature gauge (% of thermal range).";
+CM_ SG_ 711 CHGSPH1_thermalCurrentLimit "Charger SPH1 thermal line current limit (A).";
+CM_ SG_ 901 ESP_masterCylOffsetComp "Master-cylinder pressure sensor offset compensation.";
+CM_ SG_ 901 ESP_yawrateOffsetComp "Yaw-rate sensor offset compensation value.";
+CM_ SG_ 901 ESP_longAccelOffsetComp "Longitudinal acceleration sensor offset compensation.";
+CM_ SG_ 901 ESP_latAccelOffsetComp "Lateral acceleration sensor offset compensation.";
+BA_DEF_ BO_  "GenMsgBackgroundColor" STRING ;
+BA_DEF_ BO_  "GenMsgForegroundColor" STRING ;
+BA_DEF_ BO_  "matchingcriteria" INT 0 0;
+BA_DEF_ BO_  "filterlabeling" INT 0 0;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "SystemMessageLongSymbol" STRING ;
+BA_DEF_ SG_  "SystemSignalLongSymbol" STRING ;
+BA_DEF_ SG_  "tesLAXDisplayName" STRING ;
+BA_DEF_ SG_  "tesLAXValueColors" STRING ;
+BA_DEF_DEF_  "GenMsgBackgroundColor" "#1e1e1e";
+BA_DEF_DEF_  "GenMsgForegroundColor" "#ffffff";
+BA_DEF_DEF_  "matchingcriteria" 0;
+BA_DEF_DEF_  "filterlabeling" 0;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "SystemMessageLongSymbol" "";
+BA_DEF_DEF_  "SystemSignalLongSymbol" "";
+BA_DEF_DEF_  "tesLAXDisplayName" "";
+BA_DEF_DEF_  "tesLAXValueColors" "";
+BA_ "tesLAXDisplayName" SG_ 14 StW_AnglHP_Spd "Steer Angle Rate HP";
+BA_ "tesLAXDisplayName" SG_ 14 StW_AnglHP "Steer Angle High Prec";
+BA_ "tesLAXDisplayName" SG_ 389 ESP_brakeTorqueQF "ESP Brake Torque QF";
+BA_ "tesLAXDisplayName" SG_ 389 ESP_brakeTorqueReR "RR Brake Torque";
+BA_ "tesLAXDisplayName" SG_ 389 ESP_brakeTorqueReL "RL Brake Torque";
+BA_ "tesLAXDisplayName" SG_ 389 ESP_brakeTorqueFrR "FR Brake Torque";
+BA_ "tesLAXDisplayName" SG_ 389 ESP_brakeTorqueFrL "FL Brake Torque";
+BA_ "tesLAXDisplayName" SG_ 523 CHGPH3_lineCurrent "Charger Ph3 Line Current";
+BA_ "tesLAXDisplayName" SG_ 523 CHGPH3_availableLineCurrent "Available Line Current";
+BA_ "tesLAXDisplayName" SG_ 523 CHGPH3_FCInputVoltage "FC Input Voltage";
+BA_ "tesLAXDisplayName" SG_ 523 CHGPH3_inputVoltage "Charger Ph3 Input Voltage";
+BA_ "tesLAXDisplayName" SG_ 523 CHGPH3_line2Voltage "Line 2 Voltage";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_cableCurrentLimit "Cable Current Limit";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_availableLineCurrent "Available Line Current";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_lineCurrent "Charger Line Current";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_instantPowerAvailable "Instant Power Available";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_powerAvailable "Charger Power Available";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_inputVoltage "Charger Input Voltage";
+BA_ "tesLAXDisplayName" SG_ 524 CHG_line2Voltage "Line 2 Voltage";
+BA_ "tesLAXDisplayName" SG_ 558 CHGVI_PwrCmdPilotCurrent "CHGVI Pilot Current Cmd";
+BA_ "tesLAXDisplayName" SG_ 558 HVJB_Current "HVJB Current";
+BA_ "tesLAXDisplayName" SG_ 558 HVJB_Temperature "HVJB Temperature";
+BA_ "tesLAXDisplayName" SG_ 568 StW_Lvr_Stat "Steering Column Lever";
+BA_ "tesLAXDisplayName" SG_ 568 WprWashSw_Psd "Wiper Washer Pressed";
+BA_ "tesLAXDisplayName" SG_ 568 HiBmLvr_Stat "High Beam Lever";
+BA_ "tesLAXDisplayName" SG_ 568 TurnIndLvr_Stat "Turn Indicator Lever";
+BA_ "tesLAXDisplayName" SG_ 568 DTR_Dist_Rq "ACC Distance Request";
+BA_ "tesLAXDisplayName" SG_ 568 VSL_Enbl_Rq "Speed Limiter Enable";
+BA_ "tesLAXDisplayName" SG_ 568 SpdCtrlLvr_Stat "Cruise Stalk State";
+BA_ "tesLAXDisplayName" SG_ 569 CHGPH_2_setpointLineCurrent "Line Current Setpoint";
+BA_ "tesLAXDisplayName" SG_ 569 CHGPH_2_tempLegB "Temp Leg B";
+BA_ "tesLAXDisplayName" SG_ 569 CHGPH_2_tempLegA "Temp Leg A";
+BA_ "tesLAXDisplayName" SG_ 582 UI_solarElevationAngle "Solar Elevation";
+BA_ "tesLAXDisplayName" SG_ 582 UI_solarAzimuthAngleCarRef "Solar Azimuth Car";
+BA_ "tesLAXDisplayName" SG_ 582 UI_solarAzimuthAngle "Solar Azimuth";
+BA_ "tesLAXDisplayName" SG_ 583 CHGPH_1_prechargeTarget "Charger Ph1 Precharge Target";
+BA_ "tesLAXDisplayName" SG_ 583 CHGPH_1_tempPercent "Charger Ph1 Temp %";
+BA_ "tesLAXDisplayName" SG_ 583 CHGPH_1_thermalCurrentLimit "Charger Ph1 Thermal Limit";
+BA_ "tesLAXDisplayName" SG_ 585 CHGPH_2_prechargeTarget "Precharge Target Voltage";
+BA_ "tesLAXDisplayName" SG_ 585 CHGPH_2_tempPercent "Thermal Load";
+BA_ "tesLAXDisplayName" SG_ 585 CHGPH_2_thermalCurrentLimit "Thermal Current Limit";
+BA_ "tesLAXDisplayName" SG_ 616 PT_c_PtcCurrent_A "PTC Current";
+BA_ "tesLAXDisplayName" SG_ 695 CHGSPH1_setpointLineCurrent "Line Current Setpoint";
+BA_ "tesLAXDisplayName" SG_ 695 CHGSPH1_tempLegB "Temp Leg B";
+BA_ "tesLAXDisplayName" SG_ 695 CHGSPH1_tempLegA "Temp Leg A";
+BA_ "tesLAXDisplayName" SG_ 697 CHGSPH2_setpointLineCurrent "Line Current Setpoint";
+BA_ "tesLAXDisplayName" SG_ 697 CHGSPH2_tempLegB "Temp Leg B";
+BA_ "tesLAXDisplayName" SG_ 697 CHGSPH2_tempLegA "Temp Leg A";
+BA_ "tesLAXDisplayName" SG_ 699 CHGSPH3_setpointLineCurrent "Line Current Setpoint";
+BA_ "tesLAXDisplayName" SG_ 699 CHGSPH3_tempLegB "Temp Leg B";
+BA_ "tesLAXDisplayName" SG_ 699 CHGSPH3_tempLegA "Temp Leg A";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_outletTemperature "Outlet Temp";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_setpointLineCurrent "Line Current Setpoint";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_igbtTempMax "IGBT Temp Max";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_magneticsTempMax "Magnetics Temp Max";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_magneticsTemperature "Magnetics Temp";
+BA_ "tesLAXDisplayName" SG_ 700 CHGS_igbtTemperature "AC Charger IGBT Temp";
+BA_ "tesLAXDisplayName" SG_ 708 FC_currentLimit_exp "Current Limit Exp";
+BA_ "tesLAXDisplayName" SG_ 708 FC_powerLimit_exp "Power Limit Exp";
+BA_ "tesLAXDisplayName" SG_ 708 FC_currentLimit_value "Current Limit Value";
+BA_ "tesLAXDisplayName" SG_ 708 FC_powerLimit_value "Power Limit Value";
+BA_ "tesLAXDisplayName" SG_ 711 CHGSPH1_prechargeTarget "Precharge Target Voltage";
+BA_ "tesLAXDisplayName" SG_ 711 CHGSPH1_tempPercent "Ph1 Thermal Load";
+BA_ "tesLAXDisplayName" SG_ 711 CHGSPH1_thermalCurrentLimit "Thermal Current Limit";
+BA_ "SystemSignalLongSymbol" SG_ 807 CHGPH_1_u009_FCHardwareNotInstal "CHGPH_1_u009_FCHardwareNotInstall";
+BA_ "SystemSignalLongSymbol" SG_ 807 CHGPH_1_u008_cableNotLockedILimi "CHGPH_1_u008_cableNotLockedILimit";
+BA_ "SystemSignalLongSymbol" SG_ 807 CHGPH_1_u006_latchDownProxLatche "CHGPH_1_u006_latchDownProxLatched";
+BA_ "SystemSignalLongSymbol" SG_ 807 CHGPH_1_u002_LineImpedanceTooHig "CHGPH_1_u002_LineImpedanceTooHigh";
+BA_ "tesLAXDisplayName" SG_ 876 CHG_f036_HVJB_disconnected "EPB Disconnected";
+BA_ "tesLAXDisplayName" SG_ 901 ESP_masterCylOffsetComp "MC Pressure Offset";
+BA_ "tesLAXDisplayName" SG_ 901 ESP_yawrateOffsetComp "ESP Yaw Rate Offset";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoSubUsageID "Sub Usage ID";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoBuildConfigID "Build Config ID";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoBootUdsProtoVersion "Boot UDS Version";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoBootGitHashBytes "Boot Git Hash Bytes";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoAppGitHashBytes "App Git Hash Bytes";
+BA_ "tesLAXDisplayName" SG_ 1335 CHGPH_1_infoBootloaderSvnRevisio "Bootloader SVN Revision";
+BA_ "SystemSignalLongSymbol" SG_ 1335 CHGPH_1_infoBootloaderSvnRevisio "CHGPH_1_infoBootloaderSvnRevision";
+VAL_ 14 StW_AnglHP_Sens_Stat 0 "OK" 1 "INI" 2 "ERR" 3 "SNA" ;
+VAL_ 14 StW_AnglHP_Sens_Id 0 "TEST" 1 "DELPHI" 2 "KOSTAL" 3 "SNA" ;
+VAL_ 14 StW_AnglHP_Spd 16383 "SNA" ;
+VAL_ 14 StW_AnglHP 16383 "SNA" ;
+VAL_ 389 ESP_brakeTorqueQF 0 "UNDEFINABLE_ACCURACY" 1 "EVAL_IN_PROGRESS" 2 "NOT_WITHIN_SPECIFICATION" 3 "IN_SPEC" ;
+VAL_ 389 ESP_brakeTorqueReR 4095 "SNA" ;
+VAL_ 389 ESP_brakeTorqueReL 4095 "SNA" ;
+VAL_ 389 ESP_brakeTorqueFrR 4095 "SNA" ;
+VAL_ 389 ESP_brakeTorqueFrL 4095 "SNA" ;
+VAL_ 518 DI_btcRequestActive_ReR 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 518 DI_btcRequestActive_FrL 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 518 DI_btcRequestActive_ReL 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 518 DI_btcRequestActive_FrR 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 524 CHG_powerAvailable 2047 "SNA" ;
+VAL_ 524 CHG_numPhases 0 "NUM_PHASES_SNA" ;
+VAL_ 538 THC_shutterCondRtState 1 "STARTUP" 2 "RESTART" 3 "CALIBRATE_DIR1" 4 "CALIBRATE_DIR2" 5 "CALIBRATE_STOP" 6 "CALIBRATE_CHECK" 7 "MOVE" ;
+VAL_ 538 THC_shutterCondLtState 1 "STARTUP" 2 "RESTART" 3 "CALIBRATE_DIR1" 4 "CALIBRATE_DIR2" 5 "CALIBRATE_STOP" 6 "CALIBRATE_CHECK" 7 "MOVE" ;
+VAL_ 538 THC_shutterRadRtState 1 "STARTUP" 2 "RESTART" 3 "CALIBRATE_DIR1" 4 "CALIBRATE_DIR2" 5 "CALIBRATE_STOP" 6 "CALIBRATE_CHECK" 7 "MOVE" ;
+VAL_ 538 THC_shutterRadLtState 1 "STARTUP" 2 "RESTART" 3 "CALIBRATE_DIR1" 4 "CALIBRATE_DIR2" 5 "CALIBRATE_STOP" 6 "CALIBRATE_CHECK" 7 "MOVE" ;
+VAL_ 539 CHGPH3_subState 0 "CHGPH_STATE_STARTUP" 1 "CHGPH_STATE_1" 2 "CHGPH_STATE_IDLE" 3 "CHGPH_STATE_3" 4 "CHGPH_STATE_4" 5 "CHGPH_STATE_5" 6 "CHGPH_STATE_6" 7 "CHGPH_STATE_7" 8 "CHGPH_STATE_8" 9 "CHGPH_STATE_9" 10 "CHGPH_STATE_TRANSITION_TO_PRECHARGE" 11 "CHGPH_STATE_11" 12 "CHGPH_STATE_HAVE_VLINE" 13 "CHGPH_STATE_SET_PRECHARGE_TARGET" 14 "CHGPH_STATE_PRECHARGE" 15 "CHGPH_STATE_15" 16 "CHGPH_STATE_PRECHARGE_INITIAL_TEST" 17 "CHGPH_STATE_17" 18 "CHGPH_STATE_PRECHARGE_WAIT_FINAL" 19 "CHGPH_STATE_19" 20 "CHGPH_STATE_PRECHARGE_FINAL_TEST" 21 "CHGPH_STATE_21" 22 "CHGPH_STATE_ANTISPARK_ON" 23 "CHGPH_STATE_23" 24 "CHGPH_STATE_TRANSITION_TO_ENABLE" 25 "CHGPH_STATE_ENABLE_BOOST" 26 "CHGPH_STATE_ENABLE_PID" 27 "CHGPH_STATE_27" 28 "CHGPH_STATE_RAMP_CURRENT" 29 "CHGPH_STATE_29" 30 "CHGPH_STATE_CHARGING" 31 "CHGPH_STATE_31" 32 "CHGPH_STATE_SOFT_SHUTDOWN" 33 "CHGPH_STATE_ENABLE_BOOST1" 34 "CHGPH_STATE_ENABLE_PID_AND_BUCK" 35 "CHGPH_STATE_ENABLE_BOOST2" 36 "CHGPH_STATE_36" 37 "CHGPH_STATE_37" 38 "CHGPH_STATE_CURRENT_OFF" 39 "CHGPH_STATE_39" 40 "CHGPH_STATE_OPEN_RELAYS" 41 "CHGPH_STATE_DISABLE_THYRISTORS" 42 "CHGPH_STATE_CHECK_USER_ALERTS" 43 "CHGPH_STATE_43" 44 "CHGPH_STATE_RETRY" 45 "CHGPH_STATE_45" 46 "CHGPH_STATE_DELAY_TO_IDLE" 47 "CHGPH_STATE_47" 48 "CHGPH_STATE_FAILED_TO_START" 49 "CHGPH_STATE_49" 50 "CHGPH_STATE_SOFTWARE_FAULT" 51 "CHGPH_STATE_51" 52 "CHGPH_STATE_52" 53 "CHGPH_STATE_53" 54 "CHGPH_STATE_54" 55 "CHGPH_STATE_FAULTED" 56 "CHGPH_STATE_56" 57 "CHGPH_STATE_CLRFLT" 58 "CHGPH_STATE_58" 59 "CHGPH_STATE_CLRFLT_CPLD_CLEAR" 60 "CHGPH_STATE_60" 61 "CHGPH_STATE_CLRFLT_DONE" 62 "CHGPH_STATE_62" 63 "CHGPH_STATE_63" ;
+VAL_ 539 CHGPH3_mainState 0 "CHGPH_MAIN_STATE_STANDBY" 1 "CHGPH_MAIN_STATE_CLEAR_FAULT" 2 "CHGPH_MAIN_STATE_FAULT" 3 "CHGPH_MAIN_STATE_PRECHARGE" 4 "CHGPH_MAIN_STATE_ENABLE" 5 "CHGPH_MAIN_STATE_FC_STARTUP" 6 "CHGPH_MAIN_STATE_FC_ENABLE" ;
+VAL_ 568 WprSw6Posn 0 "OFF" 1 "INTERVAL1" 2 "INTERVAL2" 3 "INTERVAL3" 4 "INTERVAL4" 5 "STAGE1" 6 "STAGE2" 7 "SNA" ;
+VAL_ 568 StW_Sw04_Psd 0 "NOT_PRESSED" 1 "PRESSED" ;
+VAL_ 568 StW_Sw03_Psd 0 "NOT_PRESSED" 1 "PRESSED" ;
+VAL_ 568 StW_Sw01_Psd 0 "NOT_PRESSED" 1 "PRESSED" ;
+VAL_ 568 StW_Sw00_Psd 0 "NOT_PRESSED" 1 "PRESSED" ;
+VAL_ 568 HrnSw_Psd 0 "NPSD" 1 "PSD" 2 "NDEF2" 3 "SNA" ;
+VAL_ 568 StW_Cond_Psd 0 "NPSD" 1 "UP" 2 "DOWN" 3 "SNA" ;
+VAL_ 568 StW_Lvr_Stat 0 "NPSD" 1 "STW_UP" 2 "STW_DOWN" 3 "STW_FWD" 4 "STW_BACK" ;
+VAL_ 568 WprWash_R_Sw_Posn_V2 0 "OFF" 1 "INTERVAL" 2 "WASH" 3 "SNA" ;
+VAL_ 568 WprWashSw_Psd 0 "NPSD" 1 "TIPWIPE" 2 "WASH" 3 "SNA" ;
+VAL_ 568 HiBmLvr_Stat 0 "IDLE" 1 "HIBM_ON_PSD" 2 "HIBM_FLSH_ON_PSD" 3 "SNA" ;
+VAL_ 568 TurnIndLvr_Stat 0 "IDLE" 1 "LEFT" 2 "RIGHT" 3 "SNA" ;
+VAL_ 568 DTR_Dist_Rq 0 "ACC_DIST_1" 33 "ACC_DIST_2" 66 "ACC_DIST_3" 100 "ACC_DIST_4" 133 "ACC_DIST_5" 166 "ACC_DIST_6" 200 "ACC_DIST_7" 255 "SNA" ;
+VAL_ 568 SpdCtrlLvrStat_Inv 0 "MPH" 1 "KPH" ;
+VAL_ 568 SpdCtrlLvr_Stat 0 "IDLE" 1 "FWD" 2 "RWD" 4 "UP_2ND" 8 "DN_2ND" 16 "UP_1ST" 32 "DN_1ST" ;
+VAL_ 569 CHGPH_2_leakageTestDecayMs 65533 "LEAKAGE_TEST_SNA" 65534 "LEAKAGE_TEST_ERROR" 65535 "LEAKAGE_TEST_TIMEOUT" ;
+VAL_ 569 CHGPH_2_tempLegB 255 "SNA" ;
+VAL_ 569 CHGPH_2_tempLegA 255 "SNA" ;
+VAL_ 582 UI_solarElevationAngle 127 "SNA" ;
+VAL_ 582 UI_isSunUp 0 "NO_SNA" 1 "YES" ;
+VAL_ 582 UI_solarAzimuthAngleCarRef 255 "SNA" ;
+VAL_ 582 UI_solarAzimuthAngle -32768 "SNA" ;
+VAL_ 583 CHGPH_1_tempPercent 255 "TEMP_PERCENT_SNA" ;
+VAL_ 585 CHGPH_2_tempPercent 255 "TEMP_PERCENT_SNA" ;
+VAL_ 590 CHGVI_FSP_infoPcbTemperature 127 "CHGVI_FSP_SNA_7" ;
+VAL_ 590 CHGVI_FSP_infoCountry 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infosubMinor 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoMinor 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoMajor 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoPlugTemperature 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoErrorCode 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoPartHigh 0 "CHGVI_FSP_infoPart_SNA" ;
+VAL_ 590 CHGVI_FSP_infoPartMid 0 "CHGVI_FSP_infoPart_SNA" ;
+VAL_ 590 CHGVI_FSP_infoPartLow 0 "CHGVI_FSP_infoPart_SNA" ;
+VAL_ 590 CHGVI_FSP_infoSerialHigh 0 "CHGVI_FSP_infoSerial_SNA" ;
+VAL_ 590 CHGVI_FSP_infoSerialLow 0 "CHGVI_FSP_infoSerial_SNA" ;
+VAL_ 590 CHGVI_FSP_infoProtocol 255 "CHGVI_FSP_SNA_8" ;
+VAL_ 590 CHGVI_FSP_infoMux 0 "FSP_INFO_BASIC" 1 "FSP_INFO_SERIAL_LOW" 2 "FSP_INFO_SERIAL_HIGH" 3 "FSP_INFO_PART_LOW" 4 "FSP_INFO_PART_MID" 5 "FSP_INFO_PART_HIGH" ;
+VAL_ 616 PT_c_PtcInputVolt_V 255 "SNA" ;
+VAL_ 616 PT_c_PtcConsumptionPwr_W 65535 "SNA" ;
+VAL_ 665 CHGSPH2_subState 0 "CHGPH_STATE_STARTUP" 1 "CHGPH_STATE_1" 2 "CHGPH_STATE_IDLE" 3 "CHGPH_STATE_3" 4 "CHGPH_STATE_4" 5 "CHGPH_STATE_5" 6 "CHGPH_STATE_6" 7 "CHGPH_STATE_7" 8 "CHGPH_STATE_8" 9 "CHGPH_STATE_9" 10 "CHGPH_STATE_TRANSITION_TO_PRECHARGE" 11 "CHGPH_STATE_11" 12 "CHGPH_STATE_HAVE_VLINE" 13 "CHGPH_STATE_SET_PRECHARGE_TARGET" 14 "CHGPH_STATE_PRECHARGE" 15 "CHGPH_STATE_15" 16 "CHGPH_STATE_PRECHARGE_INITIAL_TEST" 17 "CHGPH_STATE_17" 18 "CHGPH_STATE_PRECHARGE_WAIT_FINAL" 19 "CHGPH_STATE_19" 20 "CHGPH_STATE_PRECHARGE_FINAL_TEST" 21 "CHGPH_STATE_21" 22 "CHGPH_STATE_ANTISPARK_ON" 23 "CHGPH_STATE_23" 24 "CHGPH_STATE_TRANSITION_TO_ENABLE" 25 "CHGPH_STATE_ENABLE_BOOST" 26 "CHGPH_STATE_ENABLE_PID" 27 "CHGPH_STATE_27" 28 "CHGPH_STATE_RAMP_CURRENT" 29 "CHGPH_STATE_29" 30 "CHGPH_STATE_CHARGING" 31 "CHGPH_STATE_31" 32 "CHGPH_STATE_SOFT_SHUTDOWN" 33 "CHGPH_STATE_ENABLE_BOOST1" 34 "CHGPH_STATE_ENABLE_PID_AND_BUCK" 35 "CHGPH_STATE_ENABLE_BOOST2" 36 "CHGPH_STATE_36" 37 "CHGPH_STATE_37" 38 "CHGPH_STATE_CURRENT_OFF" 39 "CHGPH_STATE_39" 40 "CHGPH_STATE_OPEN_RELAYS" 41 "CHGPH_STATE_DISABLE_THYRISTORS" 42 "CHGPH_STATE_CHECK_USER_ALERTS" 43 "CHGPH_STATE_43" 44 "CHGPH_STATE_RETRY" 45 "CHGPH_STATE_45" 46 "CHGPH_STATE_DELAY_TO_IDLE" 47 "CHGPH_STATE_47" 48 "CHGPH_STATE_FAILED_TO_START" 49 "CHGPH_STATE_49" 50 "CHGPH_STATE_SOFTWARE_FAULT" 51 "CHGPH_STATE_51" 52 "CHGPH_STATE_52" 53 "CHGPH_STATE_53" 54 "CHGPH_STATE_54" 55 "CHGPH_STATE_FAULTED" 56 "CHGPH_STATE_56" 57 "CHGPH_STATE_CLRFLT" 58 "CHGPH_STATE_58" 59 "CHGPH_STATE_CLRFLT_CPLD_CLEAR" 60 "CHGPH_STATE_60" 61 "CHGPH_STATE_CLRFLT_DONE" 62 "CHGPH_STATE_62" 63 "CHGPH_STATE_63" ;
+VAL_ 665 CHGSPH2_mainState 0 "CHGPH_MAIN_STATE_STANDBY" 1 "CHGPH_MAIN_STATE_CLEAR_FAULT" 2 "CHGPH_MAIN_STATE_FAULT" 3 "CHGPH_MAIN_STATE_PRECHARGE" 4 "CHGPH_MAIN_STATE_ENABLE" 5 "CHGPH_MAIN_STATE_FC_STARTUP" 6 "CHGPH_MAIN_STATE_FC_ENABLE" ;
+VAL_ 695 CHGSPH1_leakageTestDecayMs 65533 "LEAKAGE_TEST_SNA" 65534 "LEAKAGE_TEST_ERROR" 65535 "LEAKAGE_TEST_TIMEOUT" ;
+VAL_ 695 CHGSPH1_tempLegB 255 "SNA" ;
+VAL_ 695 CHGSPH1_tempLegA 255 "SNA" ;
+VAL_ 697 CHGSPH2_leakageTestDecayMs 65533 "LEAKAGE_TEST_SNA" 65534 "LEAKAGE_TEST_ERROR" 65535 "LEAKAGE_TEST_TIMEOUT" ;
+VAL_ 697 CHGSPH2_tempLegB 255 "SNA" ;
+VAL_ 697 CHGSPH2_tempLegA 255 "SNA" ;
+VAL_ 699 CHGSPH3_leakageTestDecayMs 65533 "LEAKAGE_TEST_SNA" 65534 "LEAKAGE_TEST_ERROR" 65535 "LEAKAGE_TEST_TIMEOUT" ;
+VAL_ 699 CHGSPH3_tempLegB 255 "SNA" ;
+VAL_ 699 CHGSPH3_tempLegA 255 "SNA" ;
+VAL_ 700 CHGS_outletTemperature 255 "SNA" ;
+VAL_ 700 CHGS_inletPassiveTarget 255 "SNA" ;
+VAL_ 700 CHGS_igbtTempMax 255 "SNA" ;
+VAL_ 700 CHGS_magneticsTempMax 255 "SNA" ;
+VAL_ 700 CHGS_magneticsTemperature 255 "SNA" ;
+VAL_ 700 CHGS_igbtTemperature 255 "SNA" ;
+VAL_ 708 FC_minVoltageLimit_value -32768 "SNA" ;
+VAL_ 708 FC_currentLimit_value -32768 "SNA" ;
+VAL_ 708 FC_powerLimit_value -32768 "SNA" ;
+VAL_ 711 CHGSPH1_tempPercent 255 "TEMP_PERCENT_SNA" ;
+VAL_ 882 BMS_w069_SW_Low_Power 0 "UNDEFINABLE_ACCURACY" 1 "IN_SPEC" ;
+VAL_ 882 BMS_w068_SW_Low_SOC 0 "NORMAL_ASSIST" 1 "REDUCED_ASSIST" ;
+VAL_ 882 BMS_w067_SW_Low_Coolnt_Flow_Rate 0 "NO_FAULT" 1 "FAULT" ;
+VAL_ 901 ESP_masterCylOffsetComp 127 "PRESSURE_OFFSET_SNA" ;
+VAL_ 901 ESP_yawrateOffsetComp 511 "SNA" ;
+VAL_ 901 ESP_longAccelOffsetComp 255 "SNA" ;
+VAL_ 901 ESP_latAccelOffsetComp 255 "SNA" ;
+VAL_ 949 ESP_d111_comSclGtwEsp1CntFlt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d083_comSclVip405HsDtCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d055_sasPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d027_wssRLSignalMissing 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d110_comGtwEsp1Crpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d082_comSclVip405HsImpVin 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d054_sasMonOfst 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d026_wssRLOutOfRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d109_sclMm3InvalidSig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d081_comSclVinAllZeroFF 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d053_sasMonConstSig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d025_wssRLLineUndef 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d108_comDrsTxCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d080_reverseGearPlaus 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d052_comSclLowBrakeFluid 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d024_wssRLLineHigh 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d107_comSasInvalidSig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d079_varCodeEeprom 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d051_acmPsTstpulseMc1 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d023_wssRLLineGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d106_comStwAnglHpMsgCount 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d078_acmBtmOheatBraking 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d050_acmPsOfstMc1 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d022_wssTstFRFld 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d105_comStwAnglHpCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d077_refNotInitInTime 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d049_pressSenMc1Line 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d021_wssFRSupGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d132_sclPmEbrCmdStateInvd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d104_comSclBdyStatusCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d076_valveUsvFaults 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d048_brakeSwitchPlausib 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d020_wssFRAirGap 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d131_comSclPmState2CntFlt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d103_sclIbEspInvalidSig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d075_valveHsvFaults 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d047_blsStatusInvd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d019_wssMonWheelDirFR 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d130_comPmState2Crpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d102_comIbEspMsgCount 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d074_valveEvFaults 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d046_brakeSwitchStuckHigh 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d018_wssFRPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d129_sclBdwReqActiveInvd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d101_comIbEspCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d073_valveAvFaults 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d045_wssGeneralFault 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d017_wssFRWrongSen 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d128_comSclPmState2TOut 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d100_comSclEpbStatusCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d072_valveGeneric 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d044_wssTstRRFld 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d016_wssFRSignalMissing 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d127_rcmInvalidCalibration 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d099_comMotorInvalidSig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d071_ecuInternalEcu 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d043_wssRRSupGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d015_wssFROutOfRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d126_rcmWrongSensorConfig 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d098_comMotorMsgCount 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d070_ecuInternalGeneric 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d042_wssRRAirGap 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d014_wssFRLineUndef 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d125_rcmSerialNumMismatch 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d097_comMotorCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d069_memoryFault 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d041_wssMonWheelDirRR 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d013_wssFRLineHigh 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d124_rcmIncompleteSensInfo 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d096_comSclGtwCarCfgTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d068_overvoltage 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d040_wssRRPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d012_wssFRLineGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d144_mcuChassisContrTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d123_rcmLostComm 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d095_comSclGtwOdoTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d067_undervoltage 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d039_wssRRWrongSen 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d011_wssTstFLFld 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d143_mcuChassisContrDtCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d122_rcmInvalidFrame2 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d094_comSclGtwEsp1Tout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d066_absVdcContControl 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d038_wssRRSignalMissing 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d010_wssFLSupGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d142_canCommGeneral 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d121_rcmInvalidFrame1 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d093_comSclBdyStatusTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d065_yawSensorPlaus 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d037_wssRROutOfRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d009_wssFLAirGap 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d141_vacSensorElectFail 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d120_rcmInvalidYaw 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d092_comIbEsptTOut 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d064_yawSensorFault 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d036_wssRRLineUndef 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d008_wssFAWrongMounting 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d140_evpVacSigLow 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d119_rcmInvalidAy 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d091_comSclEpbStatusTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d063_axSensorPlaus 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d035_wssRRLineHigh 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d007_wssFLPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d139_evpSigPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d118_rcmInvalidAx 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d090_comSclStwAnglhpTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d062_axOffsTooLarge 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d034_wssRRLineGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d006_wssFLWrongSen 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d138_yrsOffsetTooLarge 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d117_comSclBdwReqInvalid 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d089_comDrsTxTOut 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d061_axsMonRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d033_wssTstRLFld 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d005_wssFLSignalMissing 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d137_yrsMonGrad 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d116_ptsBlsStatusInvd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d088_comMotorTOut 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d060_axSensorFault 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d032_wssRLSupGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d004_wssFLOutOfRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d136_yrsSignalOutOfRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d115_varPlatCalMismtch 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d087_network1 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d059_aysPlaus 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d031_wssRLAirGap 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d003_wssFLLineUndef 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d135_sasMonGrad 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d114_teslaChassisTypeSna 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d086_network0 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d058_aysOffset 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d030_wssRAWrongMounting 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d002_wssFLLineHigh 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d134_sasMonRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d113_comSclGtwCrCfgDtCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d085_rollerBenchActv 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d057_aysMonRange 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d029_wssRLPlausibility 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d001_wssFLLineGnd 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d133_acmVsSignalPlaus 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d112_comSclGtwOdoDtCrpt 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d084_comSclVip405HsTout 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d056_aySensorFault 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d028_wssRLWrongSen 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 949 ESP_d000_absPumpMotorControl 0 "NOT_TESTED_DTC" 1 "PASSED_DTC" 2 "FAILED_DTC" 3 "UNABLE_TO_TEST_DTC" ;
+VAL_ 952 MCU_setRcpRear 255 "SNA" ;
+VAL_ 952 MCU_setRcpFront 255 "SNA" ;
+VAL_ 1020 CHGS_f113_eepromError 0 "OFF" 1 "ON" ;
+VAL_ 1036 CHG_nmKeepAwakeReason 0 "CHG_KEEPAWAKE_REASON_NONE_SNA" 1 "CHG_KEEPAWAKE_REASON_CHARGING" 2 "CHG_KEEPAWAKE_REASON_CABLE_IN" 3 "CHG_KEEPAWAKE_REASON_UTILITY" 4 "CHG_KEEPAWAKE_REASON_SUPERCHARGER_CONNECTED" ;
+VAL_ 1036 CHG_nmWakeUpReason 0 "CHG_WAKEUP_REASON_NONE" 1 "CHG_WAKEUP_REASON_PROXIMITY" 2 "CHG_WAKEUP_REASON_PILOT" 3 "CHG_HW_WAKE3" ;
+VAL_ 1335 CHGPH_1_infoHardwareRevision 252 "CONFIGURABLE_HWID_PLACEHOLDER" 254 "LOCAL_BUILD" 255 "SNA" ;
+VAL_ 1335 CHGPH_1_infoMaturity 254 "LOCAL_BUILD" 255 "SNA" ;
+VAL_ 1335 CHGPH_1_infoBranchOrigin 254 "LOCAL_BUILD" 255 "SNA" ;
+VAL_ 1335 CHGPH_1_infoMajorVersion 254 "LOCAL_BUILD" 255 "SNA" ;
+VAL_ 1335 CHGPH_1_infoBuildType 0 "INFO_UNKNOWN_BUILD" 1 "INFO_PLATFORM_BUILD" 2 "INFO_LOCAL_BUILD" 3 "INFO_TRACEABLE_CI_BUILD" 4 "INFO_MFG_BUILD" ;
+VAL_ 1335 CHGPH_1_infoIndex 0 "INFO_DEPRECATED_0" 1 "INFO_DEPRECATED_1" 2 "INFO_DEPRECATED_2" 3 "INFO_DEPRECATED_3" 4 "INFO_DEPRECATED_4" 5 "INFO_DEPRECATED_5" 6 "INFO_DEPRECATED_6" 7 "INFO_DEPRECATED_7" 8 "INFO_DEPRECATED_8" 9 "INFO_DEPRECATED_9" 10 "INFO_BUILD_HWID_COMPONENTID" 11 "INFO_PCBAID_ASSYID_USAGEID" 13 "INFO_APP_CRC" 14 "INFO_BOOTLOADER_SVN" 15 "INFO_BOOTLOADER_CRC" 16 "INFO_SUBCOMPONENT" 17 "INFO_APP_GITHASH" 18 "INFO_BOOTLOADER_GITHASH" 19 "INFO_VERSION_DEPRECATED" 20 "INFO_UDS_PROTOCOL_BOOTCRC" 255 "INFO_END" ;
+VAL_ 1448 BCS2R_3RSeatBeltReminderChime 0 "CHIME_STATE_SNA" 1 "CHIME_STATE_OFF" 2 "CHIME_STATE_BUCKLED" 3 "CHIME_STATE_SOLID_RED" 4 "CHIME_STATE_FLASH_RED" 5 "CHIME_STATE_FLASH_RED_CHIME" ;
+VAL_ 1448 BCS2R_2RChimeTelltaleRequest 0 "CHIME_TELLTALE_REQUEST_OFF" 1 "CHIME_TELLTALE_REQUEST_ON" 2 "CHIME_TELLTALE_REQUEST_UNUSED" 3 "CHIME_TELLTALE_REQUEST_SNA" ;
+VAL_ 1448 BCS2R_3RChimeTelltaleRequest 0 "CHIME_TELLTALE_REQUEST_OFF" 1 "CHIME_TELLTALE_REQUEST_ON" 2 "CHIME_TELLTALE_REQUEST_UNUSED" 3 "CHIME_TELLTALE_REQUEST_SNA" ;
+VAL_ 1448 BCS2R_2RSeatBeltReminderChime 0 "CHIME_STATE_SNA" 1 "CHIME_STATE_OFF" 2 "CHIME_STATE_BUCKLED" 3 "CHIME_STATE_SOLID_RED" 4 "CHIME_STATE_FLASH_RED" 5 "CHIME_STATE_FLASH_RED_CHIME" ;
+VAL_ 1448 BCS2R_2RowOccupancyStatus 0 "SEAT_UNOCCUPIED" 1 "SEAT_OCCUPIED" 2 "SEAT_FAULTED" 3 "SEAT_SNA" ;
+VAL_ 1448 BCS2R_2RowBuckleStatus 0 "SEAT_BELT_BUCKLE_STATUS_UNLATCHED" 1 "SEAT_BELT_BUCKLE_STATUS_LATCHED" 2 "SEAT_BELT_BUCKLE_STATUS_FAULTED" 3 "SEAT_BELT_BUCKLE_STATUS_SNA" ;
+VAL_ 1448 BCS2R_3RowOccupancyStatus 0 "SEAT_UNOCCUPIED" 1 "SEAT_OCCUPIED" 2 "SEAT_FAULTED" 3 "SEAT_SNA" ;
+VAL_ 1448 BCS2R_3RowBuckleStatus 0 "SEAT_BELT_BUCKLE_STATUS_UNLATCHED" 1 "SEAT_BELT_BUCKLE_STATUS_LATCHED" 2 "SEAT_BELT_BUCKLE_STATUS_FAULTED" 3 "SEAT_BELT_BUCKLE_STATUS_SNA" ;
+
+
+
