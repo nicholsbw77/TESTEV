@@ -6,10 +6,13 @@ import 'can/pack_state.dart';
 import 'can/adapter_base.dart';
 import 'can/slcan_adapter.dart';
 import 'can/elm327_adapter.dart';
+import 'dbc/dbc_database.dart';
+import 'dbc/dbc_loader.dart';
+import 'dbc/signal_store.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/connect_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -17,9 +20,19 @@ void main() {
     DeviceOrientation.landscapeRight,
   ]);
 
+  // Load the bundled tes-LAX Model S pre-2021 DBCs (PT + shared) for the
+  // generic signal decoder / explorer. Non-fatal: the app still runs on the
+  // hand-rolled BMS decoders if this fails.
+  DbcDatabase? dbc;
+  try {
+    dbc = await DbcLoader.loadModelSPre2021();
+  } catch (_) {
+    dbc = null;
+  }
+
   runApp(
     ChangeNotifierProvider(
-      create: (_) => AppModel(),
+      create: (_) => AppModel(dbc),
       child: const TESTEVApp(),
     ),
   );
@@ -28,6 +41,13 @@ void main() {
 /// App-wide state: pack data + adapter connection
 class AppModel extends ChangeNotifier {
   final PackState state = PackState();
+
+  /// Generic DBC-driven signal store (null if the DBCs failed to load).
+  final SignalStore? signals;
+
+  AppModel(DbcDatabase? dbc)
+      : signals = dbc == null ? null : SignalStore(dbc);
+
   CanAdapter? _adapter;
   String statusMessage = 'Not connected';
   bool get isConnected => _adapter?.connected ?? false;
@@ -52,6 +72,7 @@ class AppModel extends ChangeNotifier {
 
       await adapter.startReceiving((frame) {
         dispatchFrame(state, frame);
+        signals?.feed(frame);
         state.fps = adapter.fps;
         // Throttle UI updates to ~4Hz
         if (DateTime.now().millisecondsSinceEpoch % 250 < 50) {
@@ -88,6 +109,7 @@ class AppModel extends ChangeNotifier {
 
       await adapter.startReceiving((frame) {
         dispatchFrame(state, frame);
+        signals?.feed(frame);
         state.fps = adapter.fps;
         if (DateTime.now().millisecondsSinceEpoch % 250 < 50) {
           notifyListeners();
@@ -110,6 +132,7 @@ class AppModel extends ChangeNotifier {
     state.connected = false;
     state.vehicleBus = false;
     statusMessage = 'Disconnected';
+    signals?.clear();
     WakelockPlus.disable();
     notifyListeners();
   }

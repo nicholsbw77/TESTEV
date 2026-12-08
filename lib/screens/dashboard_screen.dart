@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../can/pack_state.dart';
+import 'signal_explorer_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -52,6 +53,16 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
+            IconButton(
+              icon: const Icon(Icons.travel_explore, size: 20),
+              color: const Color(0xFF90CAF9),
+              tooltip: 'Signal Explorer',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SignalExplorerScreen(),
+                ),
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.close, size: 20),
               color: const Color(0xFF78909C),

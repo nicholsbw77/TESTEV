@@ -118,6 +118,17 @@ class DbcDatabase {
 
   DbcDatabase(this.messages);
 
+  /// Merge messages from [other] into this database. By default only adds ids
+  /// not already present (this database wins on conflicts); set [overwrite] to
+  /// let [other] replace them.
+  void addFrom(DbcDatabase other, {bool overwrite = false}) {
+    other.messages.forEach((id, msg) {
+      if (overwrite || !messages.containsKey(id)) {
+        messages[id] = msg;
+      }
+    });
+  }
+
   static final RegExp _boRe =
       RegExp(r'^BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)\s+(\S+)');
   static final RegExp _sgRe = RegExp(
