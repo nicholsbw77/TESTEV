@@ -6,6 +6,7 @@ import 'can/pack_state.dart';
 import 'can/adapter_base.dart';
 import 'can/slcan_adapter.dart';
 import 'can/elm327_adapter.dart';
+import 'can/can_recorder.dart';
 import 'dbc/dbc_database.dart';
 import 'dbc/dbc_loader.dart';
 import 'dbc/signal_store.dart';
@@ -68,6 +69,29 @@ class AppModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Raw CAN capture + ISO-TP/UDS analysis (read-only; never transmits).
+  final CanRecorder recorder = CanRecorder();
+
+  void startCapture() {
+    recorder.start();
+    notifyListeners();
+  }
+
+  void stopCapture() {
+    recorder.stop();
+    notifyListeners();
+  }
+
+  void markCapture(String label) {
+    recorder.mark(label);
+    notifyListeners();
+  }
+
+  void clearCapture() {
+    recorder.clear();
+    notifyListeners();
+  }
+
   CanAdapter? _adapter;
   String statusMessage = 'Not connected';
   bool get isConnected => _adapter?.connected ?? false;
@@ -93,6 +117,7 @@ class AppModel extends ChangeNotifier {
       await adapter.startReceiving((frame) {
         dispatchFrame(state, frame);
         signals?.feed(frame);
+        recorder.add(frame);
         state.fps = adapter.fps;
         // Throttle UI updates to ~4Hz
         if (DateTime.now().millisecondsSinceEpoch % 250 < 50) {
@@ -130,6 +155,7 @@ class AppModel extends ChangeNotifier {
       await adapter.startReceiving((frame) {
         dispatchFrame(state, frame);
         signals?.feed(frame);
+        recorder.add(frame);
         state.fps = adapter.fps;
         if (DateTime.now().millisecondsSinceEpoch % 250 < 50) {
           notifyListeners();
@@ -153,6 +179,7 @@ class AppModel extends ChangeNotifier {
     state.vehicleBus = false;
     statusMessage = 'Disconnected';
     signals?.clear();
+    recorder.stop();
     WakelockPlus.disable();
     notifyListeners();
   }

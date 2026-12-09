@@ -5,6 +5,7 @@ import '../main.dart';
 import '../can/pack_state.dart';
 import 'signal_explorer_screen.dart';
 import 'suspension_screen.dart';
+import 'capture_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -71,6 +72,16 @@ class DashboardScreen extends StatelessWidget {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const SignalExplorerScreen(),
+                ),
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.radar, size: 20),
+              color: const Color(0xFF90CAF9),
+              tooltip: 'UDS Capture',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const CaptureScreen(),
                 ),
               ),
             ),
