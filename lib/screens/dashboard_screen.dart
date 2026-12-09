@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import '../can/pack_state.dart';
 import 'signal_explorer_screen.dart';
+import 'suspension_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -53,6 +54,16 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
+            IconButton(
+              icon: const Icon(Icons.height, size: 20),
+              color: const Color(0xFF90CAF9),
+              tooltip: 'Air Suspension',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SuspensionScreen(),
+                ),
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.travel_explore, size: 20),
               color: const Color(0xFF90CAF9),

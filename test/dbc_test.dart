@@ -128,4 +128,26 @@ void main() {
       expect(d!.signals.containsKey('BMS_brick01_V_UI'), true);
     });
   });
+
+  group('air suspension decode (real DBCs)', () {
+    test('PT 0x22D exposes TAS pressures and level', () {
+      final db = DbcDatabase.parse(
+          File('assets/dbc/tesLAX_ModelSX_pre2021_PT.dbc').readAsStringSync());
+      final d = db
+          .decode(0x22D, [0x00, 0x64, 0x78, 0x00, 0x00, 0x02, 0x00, 0x00])!;
+      expect(d.signals['TAS_pressureGallery']!.value, closeTo(10.0, 1e-6));
+      expect(d.signals['TAS_pressureReservoir']!.value, closeTo(12.0, 1e-6));
+      expect(d.signals['TAS_currentLevel']!.label, 'TAS_STANDARD');
+    });
+
+    test('CH 0x10B exposes per-corner ride heights in mm', () {
+      final db = DbcDatabase.parse(
+          File('assets/dbc/tesLAX_ModelSX_pre2021_CH.dbc').readAsStringSync());
+      final d = db.decode(0x10B, [150, 140, 160, 145, 0])!;
+      expect(d.signals['FL_Lvl']!.value, closeTo(50, 1e-9));
+      expect(d.signals['FR_Lvl']!.value, closeTo(40, 1e-9));
+      expect(d.signals['RL_Lvl']!.value, closeTo(60, 1e-9));
+      expect(d.signals['RR_Lvl']!.value, closeTo(45, 1e-9));
+    });
+  });
 }

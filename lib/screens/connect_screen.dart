@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../main.dart';
+import '../dbc/dbc_loader.dart';
 
 class ConnectScreen extends StatefulWidget {
   const ConnectScreen({super.key});
@@ -96,7 +97,34 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
+
+                // ── CAN bus selector ─────────────────────────────
+                _sectionTitle('CAN bus — wire MeatPi to this bus'),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final b in TeslaBus.values)
+                      ChoiceChip(
+                        label: Text('${b.code} · ${b.label}'),
+                        selected: model.bus == b,
+                        onSelected:
+                            _connecting ? null : (_) => model.setBus(b),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _busHint(model.bus),
+                    style: const TextStyle(
+                        color: Color(0xFF78909C), fontSize: 11),
+                  ),
+                ),
+
+                const SizedBox(height: 28),
 
                 // ── MeatPi WiCAN (WiFi) ──────────────────────────
                 _sectionTitle('MeatPi WiCAN (WiFi)'),
@@ -278,5 +306,16 @@ class _ConnectScreenState extends State<ConnectScreen> {
     setState(() => _connecting = true);
     await model.connectElm327(name: 'OBDLink');
     if (mounted) setState(() => _connecting = false);
+  }
+
+  String _busHint(TeslaBus b) {
+    switch (b) {
+      case TeslaBus.pt:
+        return 'Battery, drive, charging — plus air-suspension pressures & '
+            'level (TAS 0x22D).';
+      case TeslaBus.ch:
+        return 'Per-corner ride height in mm (0x10B) and suspension ECU '
+            'state (0x11B).';
+    }
   }
 }

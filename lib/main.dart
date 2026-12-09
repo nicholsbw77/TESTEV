@@ -20,19 +20,19 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
 
-  // Load the bundled tes-LAX Model S pre-2021 DBCs (PT + shared) for the
-  // generic signal decoder / explorer. Non-fatal: the app still runs on the
-  // hand-rolled BMS decoders if this fails.
-  DbcDatabase? dbc;
+  // Load the bundled tes-LAX Model S pre-2021 DBCs for every supported bus
+  // (PT, CH) + shared. Non-fatal: the app still runs on the hand-rolled BMS
+  // decoders if this fails.
+  Map<TeslaBus, DbcDatabase> dbcs = {};
   try {
-    dbc = await DbcLoader.loadModelSPre2021();
+    dbcs = await DbcLoader.loadAll();
   } catch (_) {
-    dbc = null;
+    dbcs = {};
   }
 
   runApp(
     ChangeNotifierProvider(
-      create: (_) => AppModel(dbc),
+      create: (_) => AppModel(dbcs),
       child: const TESTEVApp(),
     ),
   );
@@ -42,11 +42,31 @@ Future<void> main() async {
 class AppModel extends ChangeNotifier {
   final PackState state = PackState();
 
-  /// Generic DBC-driven signal store (null if the DBCs failed to load).
-  final SignalStore? signals;
+  /// Decoding rules per CAN bus (empty if the DBCs failed to load).
+  final Map<TeslaBus, DbcDatabase> dbcs;
 
-  AppModel(DbcDatabase? dbc)
-      : signals = dbc == null ? null : SignalStore(dbc);
+  /// The bus the MeatPi is currently wired to.
+  TeslaBus bus = TeslaBus.pt;
+
+  /// Generic DBC-driven signal store for the active bus (null if no DBC).
+  SignalStore? signals;
+
+  AppModel(this.dbcs) {
+    _rebuildStore();
+  }
+
+  void _rebuildStore() {
+    final db = dbcs[bus];
+    signals = db == null ? null : SignalStore(db);
+  }
+
+  /// Switch the active CAN bus (and its decoder). Clears decoded signals.
+  void setBus(TeslaBus b) {
+    if (b == bus) return;
+    bus = b;
+    _rebuildStore();
+    notifyListeners();
+  }
 
   CanAdapter? _adapter;
   String statusMessage = 'Not connected';

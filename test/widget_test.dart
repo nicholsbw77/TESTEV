@@ -7,7 +7,7 @@ void main() {
   testWidgets('launches to the connect screen', (tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
-        create: (_) => AppModel(null), // no DBC needed for this smoke test
+        create: (_) => AppModel(const {}), // no DBCs needed for this smoke test
         child: const TESTEVApp(),
       ),
     );

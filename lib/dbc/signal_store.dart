@@ -73,6 +73,14 @@ class SignalStore {
 
   List<LiveSignal> all() => _signals.values.toList();
 
+  /// First live signal with the given [name] (across all messages), or null.
+  LiveSignal? byName(String name) {
+    for (final s in _signals.values) {
+      if (s.signalName == name) return s;
+    }
+    return null;
+  }
+
   int get signalCount => _signals.length;
 
   int get messageCount =>
