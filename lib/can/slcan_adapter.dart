@@ -6,7 +6,7 @@ import 'adapter_base.dart';
 
 /// SLCAN over WiFi TCP — for MeatPi WiCAN.
 ///
-/// Connects to [host]:[port] (default 192.168.50.158:3333),
+/// Connects to [host]:[port] (default 192.168.80.1:3333 — MeatPi AP default),
 /// sends SLCAN init commands, then reads frames continuously.
 class SlcanAdapter extends CanAdapter {
   final String host;
@@ -16,7 +16,7 @@ class SlcanAdapter extends CanAdapter {
   bool _receiving = false;
 
   SlcanAdapter({
-    this.host = '192.168.50.158',
+    this.host = '192.168.80.1',
     this.port = 3333,
   }) : super(AdapterType.slcanWifi);
 
@@ -33,7 +33,12 @@ class SlcanAdapter extends CanAdapter {
     await Future.delayed(const Duration(milliseconds: 100));
     _socket!.add(utf8.encode('S6\r'));    // 500k bitrate
     await Future.delayed(const Duration(milliseconds: 100));
-    _socket!.add(utf8.encode('O\r'));     // open channel
+    // LISTEN-ONLY ('L'), never 'O' (normal). In normal mode the controller ACKs
+    // every frame and can emit active error flags — i.e. it transmits on the
+    // bus, which can corrupt a live UDS diagnostic exchange (e.g. a suspension
+    // raise/lower on the CH bus faulting the ECU). Listen-only makes the adapter
+    // truly read-only, matching the ELM327 path's ATCSM1 silent monitoring.
+    _socket!.add(utf8.encode('L\r'));     // open channel — LISTEN-ONLY (no ACK/TX)
     await Future.delayed(const Duration(milliseconds: 100));
   }
 

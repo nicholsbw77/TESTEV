@@ -13,7 +13,7 @@ class ConnectScreen extends StatefulWidget {
 }
 
 class _ConnectScreenState extends State<ConnectScreen> {
-  final _hostController = TextEditingController(text: '192.168.50.158');
+  final _hostController = TextEditingController(text: '192.168.80.1');
   final _portController = TextEditingController(text: '3333');
   bool _connecting = false;
   bool _permissionsGranted = false;
