@@ -200,6 +200,8 @@ UdsMessage? classifyUds(IsoTpMessage m) {
   final sid = p[0];
 
   if (sid == 0x7F) {
+    // Negative response is 7F <service> <NRC>; anything shorter is noise.
+    if (p.length < 3) return null;
     return UdsMessage(
       canId: m.canId,
       tMicros: m.tMicros,
@@ -216,6 +218,23 @@ UdsMessage? classifyUds(IsoTpMessage m) {
   final isResp = (sid & 0x40) != 0; // UDS positive responses set bit 6
   final baseSid = isResp ? (sid & 0xBF) : sid;
   if (!kUdsServices.containsKey(baseSid)) return null;
+
+  // Plausibility filter. On a busy vehicle bus, periodic broadcast frames
+  // routinely start with 0x0X and so look like a single-frame UDS message by
+  // coincidence. Reject messages too short to be real: no valid UDS message is
+  // a single byte, and a request must carry its mandatory operands. This is
+  // what keeps the analyzer from reporting fake channels on a live-vehicle
+  // capture that contains no actual diagnostic session.
+  if (p.length < 2) return null;
+  if (!isResp) {
+    const minReqLen = <int, int>{
+      0x31: 4, // RoutineControl: sub-function + 2-byte routine id
+      0x2F: 3, // IOControlByID:  2-byte data id
+      0x22: 3, // ReadDataByID:   2-byte data id
+      0x2E: 3, // WriteDataByID:  2-byte data id
+    };
+    if (p.length < (minReqLen[baseSid] ?? 2)) return null;
+  }
 
   int? subFn;
   int? routine;

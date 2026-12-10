@@ -26,6 +26,16 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>TESTEV needs Bluetooth to connect to OBDLink MX+ for vehicle diagnostics</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>TESTEV needs Bluetooth to connect to OBDLink MX+ for vehicle diagnostics</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>TESTEV needs local network access to connect to MeatPi WiCAN adapter</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -47,12 +57,6 @@
 			</array>
 		</dict>
 	</dict>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>TESTEV needs Bluetooth to connect to OBDLink MX+ for vehicle diagnostics</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>TESTEV needs Bluetooth to connect to OBDLink MX+ for vehicle diagnostics</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>TESTEV needs local network access to connect to MeatPi WiCAN adapter</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

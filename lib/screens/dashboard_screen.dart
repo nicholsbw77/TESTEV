@@ -30,31 +30,47 @@ class DashboardScreen extends StatelessWidget {
                 letterSpacing: 3,
               ),
             ),
-            const Spacer(),
-            // Connection indicator
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: state.connected
-                    ? const Color(0xFF00E676)
-                    : const Color(0xFFFF1744),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              state.connected
-                  ? '${state.fps} fps • ${state.adapterType}'
-                  : 'Disconnected',
-              style: TextStyle(
-                color: state.connected
-                    ? const Color(0xFF78909C)
-                    : const Color(0xFFFF1744),
-                fontSize: 11,
-              ),
-            ),
             const SizedBox(width: 12),
+            // Status area takes the remaining width and ellipsizes, so a
+            // 4-digit fps can never push the action icons off-screen — they
+            // stay pinned at the right edge.
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  // Connection indicator
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: state.connected
+                          ? const Color(0xFF00E676)
+                          : const Color(0xFFFF1744),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      state.connected
+                          ? '${state.fps} fps • ${state.adapterType}'
+                          : 'Disconnected',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        color: state.connected
+                            ? const Color(0xFF78909C)
+                            : const Color(0xFFFF1744),
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 4),
             IconButton(
               icon: const Icon(Icons.height, size: 20),
               color: const Color(0xFF90CAF9),

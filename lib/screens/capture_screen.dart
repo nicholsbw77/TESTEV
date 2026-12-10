@@ -416,16 +416,25 @@ class _CaptureScreenState extends State<CaptureScreen> {
     try {
       final dir = await getApplicationDocumentsDirectory();
       final ts = DateTime.now().millisecondsSinceEpoch;
-      final path = '${dir.path}/testev_capture_$ts.csv';
-      final file = File(path);
-      await file.writeAsString(model.recorder.toCsv());
+      final name = 'testev_capture_$ts.csv';
+      final path = '${dir.path}/$name';
+      await File(path).writeAsString(model.recorder.toCsv());
       if (!context.mounted) return;
-      await Share.shareXFiles([XFile(path)],
-          text: 'TESTEV CAN capture ($ts)');
+      // The file is written at this point. Confirm the save and where to find
+      // it, so a flaky iOS share sheet can never hide the capture again.
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Saved $name  •  Files ▸ On My iPhone ▸ Testev'),
+        duration: const Duration(seconds: 6),
+      ));
+      // Sharing is best-effort — a share-sheet failure must not look like the
+      // export failing, because the CSV is already saved above.
+      try {
+        await Share.shareXFiles([XFile(path)], text: 'TESTEV CAN capture');
+      } catch (_) {}
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Export failed: $e')));
+          .showSnackBar(SnackBar(content: Text('Export failed to save: $e')));
     }
   }
 }
