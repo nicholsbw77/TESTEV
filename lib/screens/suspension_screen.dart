@@ -4,13 +4,29 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import '../dbc/dbc_loader.dart';
 import '../dbc/signal_store.dart';
+import '../suspension/suspension_controller.dart';
 
 /// Air-suspension view. Pulls named signals from the generic [SignalStore],
 /// so it shows whatever the currently-tapped bus provides:
 ///   - PT bus  -> pressures (TAS_pressure*), level, compressor, lean/twist
 ///   - CH bus  -> per-corner ride height in mm (FL/FR/RL/RR_Lvl)
-class SuspensionScreen extends StatelessWidget {
+///
+/// On a MeatPi WiCAN connection it also exposes an **active ride-height
+/// control** (UDS RoutineControl 0x0305 to ECU 0x64B). That transmits on the
+/// live bus — the car physically moves — so it is armed per command behind a
+/// confirmation, and the adapter is returned to listen-only afterwards.
+class SuspensionScreen extends StatefulWidget {
   const SuspensionScreen({super.key});
+
+  @override
+  State<SuspensionScreen> createState() => _SuspensionScreenState();
+}
+
+class _SuspensionScreenState extends State<SuspensionScreen> {
+  RideHeight? _selected;
+  bool _busy = false;
+  String _status = 'Idle';
+  final List<String> _log = [];
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +35,7 @@ class SuspensionScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const BackButton(color: Color(0xFF90CAF9)),
         title: const Text(
           'AIR SUSPENSION',
           style: TextStyle(
@@ -30,19 +47,259 @@ class SuspensionScreen extends StatelessWidget {
         ),
         toolbarHeight: 44,
       ),
-      body: store == null
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('DBC not loaded.',
-                    style: TextStyle(color: Color(0xFF78909C))),
-              ),
+      body: ListView(
+        padding: const EdgeInsets.all(10),
+        children: [
+          _busBanner(model.bus),
+          const SizedBox(height: 8),
+          _controlCard(model),
+          const SizedBox(height: 8),
+          if (store == null)
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Text('DBC not loaded — live values unavailable.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Color(0xFF78909C))),
             )
-          : _body(model, store),
+          else
+            ..._signalChildren(model, store),
+        ],
+      ),
     );
   }
 
-  Widget _body(AppModel model, SignalStore store) {
+  // ── Active ride-height control ─────────────────────────────────────────
+
+  Widget _controlCard(AppModel model) {
+    final adapter = model.slcanAdapter;
+    final enabled = adapter != null && !_busy;
+
+    return Card(
+      color: const Color(0xFF1A1030),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.height, color: Color(0xFFFFB74D), size: 18),
+                const SizedBox(width: 6),
+                const Text('RIDE HEIGHT CONTROL',
+                    style: TextStyle(
+                        color: Color(0xFFFFB74D),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5)),
+                const Spacer(),
+                if (_busy)
+                  const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0x33FF1744),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Text(
+                '⚠ Transmits on the live CAN bus — the car will physically '
+                'move. Requires MeatPi WiCAN on the CH bus. Make sure the car '
+                'is safe to move (clear, in Park).',
+                style: TextStyle(color: Color(0xFFFFCDD2), fontSize: 11),
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (adapter == null)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  'Connect via MeatPi WiCAN to enable control. '
+                  '(OBDLink cannot transmit raw UDS on this ECU.)',
+                  style: TextStyle(color: Color(0xFFFFEB3B), fontSize: 11),
+                ),
+              )
+            else ...[
+              for (final h in RideHeight.values)
+                RadioListTile<RideHeight>(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  value: h,
+                  groupValue: _selected,
+                  onChanged: enabled
+                      ? (v) => setState(() => _selected = v)
+                      : null,
+                  activeColor: const Color(0xFFFFB74D),
+                  title: Row(
+                    children: [
+                      Text(h.label,
+                          style: const TextStyle(
+                              color: Color(0xFFE0E0E0), fontSize: 14)),
+                      const SizedBox(width: 8),
+                      Text(
+                        'opt 0x${h.option.toRadixString(16).toUpperCase().padLeft(2, '0')}'
+                        '${h.captured ? '' : ' · inferred'}',
+                        style: TextStyle(
+                            color: h.captured
+                                ? const Color(0xFF78909C)
+                                : const Color(0xFFFFEB3B),
+                            fontSize: 10,
+                            fontFamily: 'RobotoMono'),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                height: 44,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF6D00),
+                  ),
+                  onPressed: (enabled && _selected != null)
+                      ? () => _sendHeight(model)
+                      : null,
+                  child: Text(
+                    _selected == null
+                        ? 'Select a height'
+                        : 'ARM & SEND — ${_selected!.label}',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w900, letterSpacing: 1),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Text('Status: ',
+                      style:
+                          TextStyle(color: Color(0xFF78909C), fontSize: 11)),
+                  Expanded(
+                    child: Text(_status,
+                        style: const TextStyle(
+                            color: Color(0xFFCFD8DC), fontSize: 11)),
+                  ),
+                ],
+              ),
+              if (_log.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Container(
+                  width: double.infinity,
+                  height: 96,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0B1420),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: ListView(
+                    reverse: true,
+                    children: [
+                      for (final line in _log.reversed)
+                        Text(line,
+                            style: TextStyle(
+                                fontFamily: 'RobotoMono',
+                                fontSize: 10,
+                                color: line.startsWith('!!')
+                                    ? const Color(0xFFFF8A80)
+                                    : line.startsWith('---')
+                                        ? const Color(0xFF00E676)
+                                        : line.startsWith('>>>')
+                                            ? const Color(0xFFFFEB3B)
+                                            : const Color(0xFFCFD8DC))),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _appendLog(String line) {
+    if (!mounted) return;
+    setState(() {
+      _log.add(line);
+      if (_log.length > 200) _log.removeRange(0, _log.length - 200);
+    });
+  }
+
+  Future<void> _sendHeight(AppModel model) async {
+    final adapter = model.slcanAdapter;
+    final h = _selected;
+    if (adapter == null || h == null) return;
+
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('Command ${h.label}?'),
+        content: Text(
+          'Sends UDS routineControl 31 01 03 05 '
+          '${h.option.toRadixString(16).toUpperCase().padLeft(2, '0')} to 0x64B '
+          'on the live bus.\n\nThe car will physically move to ${h.label}. '
+          'Make sure it is clear and in Park.'
+          '${h.captured ? '' : '\n\nNote: this level is inferred, not captured '
+              '— verify the car moves to the expected height.'}',
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              style:
+                  FilledButton.styleFrom(backgroundColor: const Color(0xFFFF6D00)),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Send')),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+
+    setState(() {
+      _busy = true;
+      _status = 'Arming active mode…';
+    });
+    final ctl = SuspensionController(adapter, onLog: _appendLog);
+    try {
+      await adapter.setListenOnly(false); // arm TX (normal SLCAN mode)
+      ctl.open();
+      _appendLog('--- Commanding ride height: ${h.label} '
+          '(opt 0x${h.option.toRadixString(16).toUpperCase().padLeft(2, '0')}) ---');
+      setState(() => _status = 'Sending…');
+      final res = await ctl.setHeight(h);
+      if (!mounted) return;
+      setState(() => _status = '${h.label}: ${res.label}');
+      if (res.accepted) {
+        // One confirmation poll; the live CurrentLevel/TargetLevel below also
+        // reflects the move as the ECU executes it.
+        await Future.delayed(const Duration(milliseconds: 600));
+        await ctl.pollResult();
+      }
+    } catch (e) {
+      _appendLog('!! $e');
+      if (mounted) setState(() => _status = 'Error: $e');
+    } finally {
+      try {
+        await ctl.close();
+      } catch (_) {}
+      try {
+        await adapter.setListenOnly(true); // return to safe read-only
+        _appendLog('--- returned to listen-only ---');
+      } catch (_) {}
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  // ── Read-only live signals (unchanged behaviour) ───────────────────────
+
+  List<Widget> _signalChildren(AppModel model, SignalStore store) {
     final gallery = store.byName('TAS_pressureGallery');
     final reservoir = store.byName('TAS_pressureReservoir');
     final curLevel =
@@ -61,48 +318,50 @@ class SuspensionScreen extends StatelessWidget {
     final anyData = [gallery, reservoir, curLevel, comp, fl, fr, rl, rr]
         .any((e) => e != null);
 
-    return ListView(
-      padding: const EdgeInsets.all(10),
-      children: [
-        _busBanner(model.bus),
-        const SizedBox(height: 8),
-        if (!anyData) _noDataNote(model.bus),
-        Row(
-          children: [
-            Expanded(child: _tile('GALLERY', _val(gallery), 'bar',
-                const Color(0xFF90CAF9))),
-            Expanded(child: _tile('RESERVOIR', _val(reservoir), 'bar',
-                const Color(0xFF00E676))),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Row(
-          children: [
-            Expanded(child: _tile('CURRENT LEVEL', _val(curLevel), '',
-                const Color(0xFFE0E0E0))),
-            Expanded(child: _tile('TARGET LEVEL', _val(tgtLevel), '',
-                const Color(0xFF78909C))),
-            Expanded(child: _tile('COMPRESSOR', _onOff(comp), '',
-                (comp != null && comp.value != 0)
-                    ? const Color(0xFF00E676)
-                    : const Color(0xFF546E7A))),
-          ],
-        ),
-        const SizedBox(height: 10),
-        _cornerHeights(fl, fr, rl, rr, store),
-        if (lean != null || twist != null) ...[
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: _tile('LEAN', _onOff(lean), '',
-                  const Color(0xFFE0E0E0))),
-              Expanded(child: _tile('TWIST', _onOff(twist), '',
-                  const Color(0xFFE0E0E0))),
-            ],
-          ),
+    return [
+      if (!anyData) _noDataNote(model.bus),
+      Row(
+        children: [
+          Expanded(
+              child: _tile('GALLERY', _val(gallery), 'bar',
+                  const Color(0xFF90CAF9))),
+          Expanded(
+              child: _tile('RESERVOIR', _val(reservoir), 'bar',
+                  const Color(0xFF00E676))),
         ],
+      ),
+      const SizedBox(height: 4),
+      Row(
+        children: [
+          Expanded(
+              child: _tile('CURRENT LEVEL', _val(curLevel), '',
+                  const Color(0xFFE0E0E0))),
+          Expanded(
+              child: _tile('TARGET LEVEL', _val(tgtLevel), '',
+                  const Color(0xFF78909C))),
+          Expanded(
+              child: _tile('COMPRESSOR', _onOff(comp), '',
+                  (comp != null && comp.value != 0)
+                      ? const Color(0xFF00E676)
+                      : const Color(0xFF546E7A))),
+        ],
+      ),
+      const SizedBox(height: 10),
+      _cornerHeights(fl, fr, rl, rr, store),
+      if (lean != null || twist != null) ...[
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+                child: _tile('LEAN', _onOff(lean), '',
+                    const Color(0xFFE0E0E0))),
+            Expanded(
+                child: _tile('TWIST', _onOff(twist), '',
+                    const Color(0xFFE0E0E0))),
+          ],
+        ),
       ],
-    );
+    ];
   }
 
   Widget _busBanner(TeslaBus bus) {
