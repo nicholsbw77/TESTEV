@@ -19,6 +19,9 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Title = app name + connection status only. The action icons live in
+        // `actions:` below, so the AppBar pins them to the right edge by its
+        // own layout — a 4-digit fps can never shift them or push them off.
         title: Row(
           children: [
             const Text(
@@ -31,83 +34,73 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            // Status area takes the remaining width and ellipsizes, so a
-            // 4-digit fps can never push the action icons off-screen — they
-            // stay pinned at the right edge.
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: state.connected
+                    ? const Color(0xFF00E676)
+                    : const Color(0xFFFF1744),
+              ),
+            ),
+            const SizedBox(width: 6),
             Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  // Connection indicator
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: state.connected
-                          ? const Color(0xFF00E676)
-                          : const Color(0xFFFF1744),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      state.connected
-                          ? '${state.fps} fps • ${state.adapterType}'
-                          : 'Disconnected',
-                      maxLines: 1,
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: state.connected
-                            ? const Color(0xFF78909C)
-                            : const Color(0xFFFF1744),
-                        fontSize: 11,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 4),
-            IconButton(
-              icon: const Icon(Icons.height, size: 20),
-              color: const Color(0xFF90CAF9),
-              tooltip: 'Air Suspension',
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const SuspensionScreen(),
+              child: Text(
+                state.connected
+                    ? '${state.fps} fps • ${state.adapterType}'
+                    : 'Disconnected',
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: state.connected
+                      ? const Color(0xFF78909C)
+                      : const Color(0xFFFF1744),
+                  fontSize: 11,
                 ),
               ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.travel_explore, size: 20),
-              color: const Color(0xFF90CAF9),
-              tooltip: 'Signal Explorer',
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const SignalExplorerScreen(),
-                ),
-              ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.radar, size: 20),
-              color: const Color(0xFF90CAF9),
-              tooltip: 'UDS Capture',
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const CaptureScreen(),
-                ),
-              ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.close, size: 20),
-              color: const Color(0xFF78909C),
-              onPressed: () => model.disconnect(),
             ),
           ],
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.height, size: 20),
+            color: const Color(0xFF90CAF9),
+            tooltip: 'Air Suspension',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const SuspensionScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.travel_explore, size: 20),
+            color: const Color(0xFF90CAF9),
+            tooltip: 'Signal Explorer',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const SignalExplorerScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.radar, size: 20),
+            color: const Color(0xFF90CAF9),
+            tooltip: 'UDS Capture',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const CaptureScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close, size: 20),
+            color: const Color(0xFF78909C),
+            tooltip: 'Disconnect',
+            onPressed: () => model.disconnect(),
+          ),
+        ],
         toolbarHeight: 40,
       ),
       body: SafeArea(

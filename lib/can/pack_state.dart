@@ -295,8 +295,8 @@ class PackState {
   void feed332(List<int> data) {
     if (data.length < 3) return;
     final avg = cellAvg;
-    if (avg.isNaN) return;
-    final estSoc = ((avg - 3.0) / 1.2 * 100).clamp(0.0, 100.0);
+    final haveEst = !avg.isNaN;
+    final estSoc = haveEst ? ((avg - 3.0) / 1.2 * 100).clamp(0.0, 100.0) : 0.0;
 
     // Try bytes [0:1] (non-muxed) then [1:2] (muxed, byte 0 = mux counter)
     for (final raw in [
@@ -305,10 +305,15 @@ class PackState {
     ]) {
       if (raw > 0) {
         final candidate = raw * 0.01;
-        if (candidate > 0.0 && candidate <= 100.0 &&
-            (candidate - estSoc).abs() < 30) {
-          soc = candidate;
-          return;
+        if (candidate > 0.0 && candidate <= 100.0) {
+          // With a cell-derived estimate, reject garbage from the ambiguous
+          // mux layout. Without cell data — e.g. OBDLink on the OBD-II port,
+          // where 0x6F2 cell frames aren't present — accept the first
+          // plausible 0–100 value so SoC still populates.
+          if (!haveEst || (candidate - estSoc).abs() < 30) {
+            soc = candidate;
+            return;
+          }
         }
       }
     }

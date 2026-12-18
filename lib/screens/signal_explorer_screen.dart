@@ -22,6 +22,7 @@ class _SignalExplorerScreenState extends State<SignalExplorerScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const BackButton(color: Color(0xFF90CAF9)),
         title: const Text(
           'SIGNAL EXPLORER',
           style: TextStyle(

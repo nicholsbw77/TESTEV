@@ -29,6 +29,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const BackButton(color: Color(0xFF90CAF9)),
         title: const Text(
           'CAPTURE · UDS DISCOVERY',
           style: TextStyle(
