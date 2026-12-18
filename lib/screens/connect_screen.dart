@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../main.dart';
 import '../dbc/dbc_loader.dart';
+import 'bms_clear_screen.dart';
 
 class ConnectScreen extends StatefulWidget {
   const ConnectScreen({super.key});
@@ -158,38 +159,53 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 // ── OBDLink MX+ (Bluetooth) ──────────────────────
                 _sectionTitle('OBDLink MX+ (Bluetooth)'),
                 const SizedBox(height: 12),
-                if (Platform.isAndroid) ...[
-                  _connectButton(
-                    'Connect via Bluetooth',
-                    const Color(0xFF2196F3),
-                    _connecting
-                        ? null
-                        : () => _connectBluetooth(model),
+                _connectButton(
+                  Platform.isIOS
+                      ? 'Connect via Bluetooth (MFi)'
+                      : 'Connect via Bluetooth',
+                  const Color(0xFF2196F3),
+                  _connecting ? null : () => _connectBluetooth(model),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  Platform.isIOS
+                      ? 'Pair the OBDLink MX+ in Settings ▸ Bluetooth first '
+                          '(connects over Apple MFi)'
+                      : 'Auto-scans for paired OBDLink/ELM327 devices',
+                  style: const TextStyle(
+                    color: Color(0xFF78909C),
+                    fontSize: 11,
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Auto-scans for paired OBDLink/ELM327 devices',
-                    style: TextStyle(
-                      color: Color(0xFF78909C),
-                      fontSize: 11,
-                    ),
+                  textAlign: TextAlign.center,
+                ),
+
+                const SizedBox(height: 32),
+                _divider(),
+                const SizedBox(height: 24),
+
+                // ── BMS utilities ────────────────────────────────
+                _sectionTitle('BMS utilities'),
+                const SizedBox(height: 12),
+                _connectButton(
+                  'BMS Clear (UDS)',
+                  const Color(0xFFFF9800),
+                  _connecting
+                      ? null
+                      : () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                                builder: (_) => const BmsClearScreen()),
+                          ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Clear BMS fault codes via UDS (MeatPi WiCAN, native SLCAN). '
+                  'Disconnect the monitor first.',
+                  style: TextStyle(
+                    color: Color(0xFF78909C),
+                    fontSize: 11,
                   ),
-                ] else ...[
-                  _connectButton(
-                    'Bluetooth — Android Only',
-                    const Color(0xFF546E7A),
-                    null,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Bluetooth SPP not available on iOS\nUse WiFi (MeatPi WiCAN) above',
-                    style: TextStyle(
-                      color: Color(0xFF546E7A),
-                      fontSize: 11,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),

@@ -10,7 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  flutter_bluetooth_serial: ^0.4.0   # v1 compat — will be replaced by native plugin in Phase 5
+  ea_accessory:                      # iOS OBDLink MX+ over MFi ExternalAccessory
+    path: plugins/ea_accessory
+  flutter_bluetooth_serial: ^0.4.0   # Android OBDLink MX+ over Bluetooth SPP
   flutter_riverpod: ^2.5.0           # v2 state management (replaces provider)
   provider: ^6.1.2                   # v1 compat — remove after migration
   permission_handler: ^11.3.0

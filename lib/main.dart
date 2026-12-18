@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -5,7 +6,9 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'can/pack_state.dart';
 import 'can/adapter_base.dart';
 import 'can/slcan_adapter.dart';
+import 'can/elm327_base.dart';
 import 'can/elm327_adapter.dart';
+import 'can/elm327_ea_adapter.dart';
 import 'can/can_recorder.dart';
 import 'dbc/dbc_database.dart';
 import 'dbc/dbc_loader.dart';
@@ -96,6 +99,15 @@ class AppModel extends ChangeNotifier {
   String statusMessage = 'Not connected';
   bool get isConnected => _adapter?.connected ?? false;
 
+  /// The live adapter, when connected (used by the suspension control to
+  /// transmit over the already-open MeatPi link). Null when disconnected.
+  CanAdapter? get adapter => _adapter;
+
+  /// The live adapter as a [SlcanAdapter] if it is one (MeatPi), else null.
+  /// Only SLCAN can transmit raw CAN for UDS; the ELM327 path cannot.
+  SlcanAdapter? get slcanAdapter =>
+      _adapter is SlcanAdapter ? _adapter as SlcanAdapter : null;
+
   Future<void> connectSlcan(String host, int port) async {
     await _disconnect();
     final adapter = SlcanAdapter(host: host, port: port);
@@ -133,14 +145,20 @@ class AppModel extends ChangeNotifier {
 
   Future<void> connectElm327({String? address, String? name}) async {
     await _disconnect();
-    final adapter = Elm327Adapter(
-      deviceAddress: address,
-      deviceName: name,
-      onStatus: (msg) {
-        statusMessage = msg;
-        notifyListeners();
-      },
-    );
+    void onStatus(String msg) {
+      statusMessage = msg;
+      notifyListeners();
+    }
+
+    // iOS reaches the OBDLink MX+ over Apple's MFi ExternalAccessory
+    // framework; Android uses Bluetooth SPP (flutter_bluetooth_serial).
+    final Elm327Base adapter = Platform.isIOS
+        ? Elm327EaAdapter(onStatus: onStatus)
+        : Elm327Adapter(
+            deviceAddress: address,
+            deviceName: name,
+            onStatus: onStatus,
+          );
     _adapter = adapter;
     state.adapterType = 'OBDLink MX+';
     state.vehicleBus = true;
