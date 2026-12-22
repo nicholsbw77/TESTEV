@@ -5,6 +5,7 @@ import '../main.dart';
 import '../dbc/dbc_loader.dart';
 import '../dbc/signal_store.dart';
 import '../suspension/suspension_controller.dart';
+import 'corner_calibration_screen.dart';
 
 /// Air-suspension view. Pulls named signals from the generic [SignalStore],
 /// so it shows whatever the currently-tapped bus provides:
@@ -45,6 +46,18 @@ class _SuspensionScreenState extends State<SuspensionScreen> {
             letterSpacing: 2,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.straighten, size: 20),
+            color: const Color(0xFF90CAF9),
+            tooltip: 'Corner calibration',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const CornerCalibrationScreen(),
+              ),
+            ),
+          ),
+        ],
         toolbarHeight: 44,
       ),
       body: ListView(
