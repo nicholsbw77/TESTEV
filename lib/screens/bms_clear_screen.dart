@@ -8,6 +8,7 @@ import '../main.dart';
 import '../bms/routines.dart';
 import '../bms/bms_uds_client.dart';
 import '../can/slcan_adapter.dart';
+import '../util/ip_history.dart';
 
 /// BMS DTC-clear screen. Talks to a MeatPi WiCAN in **native SLCAN mode**
 /// over WiFi TCP — the only adapter path this pack's UDS stack has ever
@@ -35,6 +36,7 @@ class _BmsClearScreenState extends State<BmsClearScreen> {
 
   final _hostController = TextEditingController(text: '192.168.80.1');
   final _portController = TextEditingController(text: '3333');
+  List<String> _ipHistory = [];
 
   static const _kLastHostKey = 'wican_last_host';
   static const _kLastPortKey = 'wican_last_port';
@@ -47,9 +49,13 @@ class _BmsClearScreenState extends State<BmsClearScreen> {
 
   Future<void> _loadWicanEndpoint() async {
     final prefs = await SharedPreferences.getInstance();
+    final history = await IpHistory.load();
     if (!mounted) return;
     setState(() {
-      _hostController.text = prefs.getString(_kLastHostKey) ?? _hostController.text;
+      _ipHistory = history;
+      _hostController.text = history.isNotEmpty
+          ? history.first
+          : (prefs.getString(_kLastHostKey) ?? _hostController.text);
       _portController.text = prefs.getString(_kLastPortKey) ?? _portController.text;
     });
   }
@@ -98,6 +104,8 @@ class _BmsClearScreenState extends State<BmsClearScreen> {
       final uds = BmsUdsClient(adapter, onLog: _appendLog)..open();
       _adapter = adapter;
       _uds = uds;
+      final list = await IpHistory.add(host);
+      if (mounted) setState(() => _ipHistory = list);
       setState(() => _status = 'Connected — session/security not yet opened');
     } catch (e) {
       _appendLog('!! connect failed: $e');
@@ -365,7 +373,7 @@ class _BmsClearScreenState extends State<BmsClearScreen> {
           const SizedBox(width: 8),
           Expanded(
             flex: 3,
-            child: _textField(_hostController, 'IP address', !connected && !_busy),
+            child: _hostField(!connected && !_busy),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -373,6 +381,54 @@ class _BmsClearScreenState extends State<BmsClearScreen> {
             child: _textField(_portController, 'port', !connected && !_busy),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Host field with a quick-pick dropdown of previously-used IPs.
+  Widget _hostField(bool enabled) {
+    return TextField(
+      controller: _hostController,
+      enabled: enabled,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      style: const TextStyle(
+        color: Colors.white,
+        fontFamily: 'RobotoMono',
+        fontSize: 13,
+      ),
+      decoration: InputDecoration(
+        isDense: true,
+        hintText: 'IP address',
+        hintStyle: const TextStyle(color: Color(0xFF546E7A), fontSize: 12),
+        filled: true,
+        fillColor: const Color(0xFF16213E),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6),
+          borderSide: const BorderSide(color: Color(0xFF1E3A5F)),
+        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        suffixIcon: (_ipHistory.isEmpty || !enabled)
+            ? null
+            : PopupMenuButton<String>(
+                icon: const Icon(Icons.arrow_drop_down,
+                    color: Color(0xFF90CAF9)),
+                tooltip: 'Recent IPs',
+                color: const Color(0xFF16213E),
+                onSelected: (v) =>
+                    setState(() => _hostController.text = v),
+                itemBuilder: (_) => [
+                  for (final ip in _ipHistory)
+                    PopupMenuItem<String>(
+                      value: ip,
+                      child: Text(ip,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'RobotoMono',
+                              fontSize: 13)),
+                    ),
+                ],
+              ),
       ),
     );
   }

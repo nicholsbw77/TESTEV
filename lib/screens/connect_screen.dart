@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../main.dart';
 import '../dbc/dbc_loader.dart';
+import '../util/ip_history.dart';
 import 'bms_clear_screen.dart';
 
 class ConnectScreen extends StatefulWidget {
@@ -18,11 +19,23 @@ class _ConnectScreenState extends State<ConnectScreen> {
   final _portController = TextEditingController(text: '3333');
   bool _connecting = false;
   bool _permissionsGranted = false;
+  List<String> _ipHistory = [];
 
   @override
   void initState() {
     super.initState();
     _requestPermissions();
+    _loadIpHistory();
+  }
+
+  Future<void> _loadIpHistory() async {
+    final list = await IpHistory.load();
+    if (mounted) {
+      setState(() {
+        _ipHistory = list;
+        if (list.isNotEmpty) _hostController.text = list.first;
+      });
+    }
   }
 
   Future<void> _requestPermissions() async {
@@ -134,7 +147,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   children: [
                     Expanded(
                       flex: 3,
-                      child: _textField(_hostController, 'IP Address'),
+                      child: _hostField(),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -229,6 +242,69 @@ class _ConnectScreenState extends State<ConnectScreen> {
     );
   }
 
+  /// Host field with a quick-pick dropdown of previously-used IPs.
+  Widget _hostField() {
+    return TextField(
+      controller: _hostController,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      style: const TextStyle(
+        color: Colors.white,
+        fontFamily: 'RobotoMono',
+        fontSize: 14,
+      ),
+      decoration: InputDecoration(
+        hintText: 'IP Address',
+        hintStyle: const TextStyle(color: Color(0xFF546E7A)),
+        filled: true,
+        fillColor: const Color(0xFF16213E),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: Color(0xFF1E3A5F)),
+        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        suffixIcon: _ipHistory.isEmpty
+            ? null
+            : PopupMenuButton<String>(
+                icon: const Icon(Icons.arrow_drop_down,
+                    color: Color(0xFF90CAF9)),
+                tooltip: 'Recent IPs',
+                color: const Color(0xFF16213E),
+                onSelected: (v) =>
+                    setState(() => _hostController.text = v),
+                itemBuilder: (_) => [
+                  for (final ip in _ipHistory)
+                    PopupMenuItem<String>(
+                      value: ip,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(ip,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'RobotoMono',
+                                  fontSize: 13)),
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                              final list = await IpHistory.remove(ip);
+                              if (mounted) setState(() => _ipHistory = list);
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.only(left: 12),
+                              child: Icon(Icons.close,
+                                  size: 16, color: Color(0xFF78909C)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
+
   Widget _textField(TextEditingController ctrl, String hint) {
     return TextField(
       controller: ctrl,
@@ -315,6 +391,10 @@ class _ConnectScreenState extends State<ConnectScreen> {
     final host = _hostController.text.trim();
     final port = int.tryParse(_portController.text.trim()) ?? 3333;
     await model.connectSlcan(host, port);
+    if (model.isConnected) {
+      final list = await IpHistory.add(host);
+      if (mounted) setState(() => _ipHistory = list);
+    }
     if (mounted) setState(() => _connecting = false);
   }
 
