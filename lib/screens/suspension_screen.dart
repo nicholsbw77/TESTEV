@@ -273,15 +273,17 @@ class _SuspensionScreenState extends State<SuspensionScreen> {
       _appendLog('--- Commanding ride height: ${h.label} '
           '(opt 0x${h.option.toRadixString(16).toUpperCase().padLeft(2, '0')}) ---');
       setState(() => _status = 'Sending…');
-      final res = await ctl.setHeight(h);
+      // Drive the move to completion (sustained polling) so a raise has time
+      // to run the compressor; the live CurrentLevel/TargetLevel below also
+      // reflects the move as the ECU executes it.
+      final res = await ctl.runHeight(
+        h,
+        onProgress: (s) {
+          if (mounted) setState(() => _status = '${h.label}: $s');
+        },
+      );
       if (!mounted) return;
       setState(() => _status = '${h.label}: ${res.label}');
-      if (res.accepted) {
-        // One confirmation poll; the live CurrentLevel/TargetLevel below also
-        // reflects the move as the ECU executes it.
-        await Future.delayed(const Duration(milliseconds: 600));
-        await ctl.pollResult();
-      }
     } catch (e) {
       _appendLog('!! $e');
       if (mounted) setState(() => _status = 'Error: $e');

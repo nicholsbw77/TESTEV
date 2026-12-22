@@ -97,21 +97,37 @@ class SuspensionController {
   // ── UDS steps ──────────────────────────────────────────────────────────
 
   /// `10 03` — DiagnosticSessionControl → extended. Returns true on `50 03`.
-  Future<bool> startSession() async {
+  Future<bool> startSession({int retries = 3}) async {
     final ch = _ch;
     if (ch == null) throw StateError('open() first');
-    _log('>>> 10 03   (extended session)');
+
+    // Toolbox precedes the session with a ReadDataByID the ECU rejects; it
+    // appears to wake the diagnostic stack. Mirror it (ignore the result).
     try {
-      final reply = await ch.sendRecv([0x10, 0x03]);
-      final ok = reply.isNotEmpty && reply[0] == 0x50;
-      _log('<<< ${_hex(reply)}   ${ok ? '(session opened)' : '(unexpected)'}');
-      _sessionOpen = ok;
-      return ok;
-    } on IsoTpError catch (e) {
-      _log('!! $e');
-      _sessionOpen = false;
-      return false;
+      await ch.sendRecv([0x22, 0x01, 0x01]);
+    } catch (_) {}
+
+    for (var attempt = 1; attempt <= retries; attempt++) {
+      _log('>>> 10 03   (extended session, try $attempt/$retries)');
+      try {
+        final reply = await ch.sendRecv([0x10, 0x03]);
+        final ok = reply.isNotEmpty && reply[0] == 0x50;
+        _log('<<< ${_hex(reply)}   ${ok ? '(session opened)' : '(unexpected)'}');
+        if (ok) {
+          _sessionOpen = true;
+          return true;
+        }
+      } on IsoTpNegativeResponse catch (e) {
+        // A negative response means the ECU heard us — retrying won't help.
+        _log('!! ${e.message}');
+        _sessionOpen = false;
+        return false;
+      } on IsoTpError catch (e) {
+        _log('!! $e (retrying)');
+      }
     }
+    _sessionOpen = false;
+    return false;
   }
 
   /// Start the ride-height routine for [h]:  `31 01 03 05 <option>`.
@@ -169,6 +185,55 @@ class SuspensionController {
       _log('!! poll: $e');
     }
     return null;
+  }
+
+  /// `31 02 03 05` — stopRoutine (best-effort; acknowledges completion).
+  Future<void> stopRoutine() async {
+    final ch = _ch;
+    if (ch == null) return;
+    final hi = (kRideHeightRoutine >> 8) & 0xFF;
+    final lo = kRideHeightRoutine & 0xFF;
+    _log('>>> 31 02 ${_b(hi)} ${_b(lo)}   (stopRoutine)');
+    try {
+      final reply = await ch.sendRecv([0x31, 0x02, hi, lo]);
+      _log('<<< ${_hex(reply)}   (stopped)');
+    } on IsoTpError catch (e) {
+      _log('!! stop: $e');
+    }
+  }
+
+  /// Full move: open the session (with retry), start the ride-height routine,
+  /// then **poll results until the ECU reports it is no longer running**
+  /// (status != 0x01) or [timeout] elapses. This sustains the move — a lower
+  /// vents fast, but a raise needs the compressor to run for several seconds —
+  /// mirroring how Tesla Toolbox holds the routine open. Polling also keeps the
+  /// diagnostic session alive. Stops the routine at the end.
+  Future<SuspensionResult> runHeight(
+    RideHeight h, {
+    Duration pollInterval = const Duration(milliseconds: 1500),
+    Duration timeout = const Duration(seconds: 45),
+    void Function(String status)? onProgress,
+  }) async {
+    final start = await setHeight(h);
+    if (!start.accepted) return start;
+    onProgress?.call('moving to ${h.label}…');
+
+    final deadline = DateTime.now().add(timeout);
+    int? last = start.statusByte;
+    while (DateTime.now().isBefore(deadline)) {
+      await Future.delayed(pollInterval);
+      final st = await pollResult(); // 31 03 03 05 — also keeps session alive
+      if (st == null) continue; // transient miss — keep polling
+      last = st;
+      if (st == 0x01) {
+        onProgress?.call('moving… (running)');
+        continue;
+      }
+      onProgress?.call('settled (status 0x${_b(st)})');
+      break;
+    }
+    await stopRoutine();
+    return SuspensionResult(accepted: true, statusByte: last);
   }
 
   // ── helpers ──────────────────────────────────────────────────────────
