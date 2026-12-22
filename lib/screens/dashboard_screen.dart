@@ -346,6 +346,17 @@ class DashboardScreen extends StatelessWidget {
             // Header row
             _gridHeader(),
             const Divider(height: 1, color: Color(0xFF1E3A5F)),
+            // Assembly progress while a lossy link (OBDLink) is still filling
+            // the first full sweep.
+            if (!state.cellsComplete && state.cellsSeen > 0)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Text(
+                  'assembling cells ${state.cellsSeen}/96…',
+                  style:
+                      const TextStyle(color: Color(0xFFFFEB3B), fontSize: 10),
+                ),
+              ),
             // Module rows
             Expanded(
               child: ListView.builder(

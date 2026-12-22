@@ -39,12 +39,22 @@ class PackState {
   int fps = 0;
   String adapterType = '';
 
-  // Sweep buffer for 0x6F2
+  // Cell-sweep accumulator for 0x6F2. Values persist across sweeps; a complete
+  // snapshot is published to [cells]/[temps] only once every mux index has been
+  // seen since the last publish. On a lossy link (OBDLink drops a different
+  // block of the sweep burst each pass) the set fills across several sweeps,
+  // and accumulated values hold between publishes, so the display is never
+  // partial. Mirrors docs/reference/python/decode.py (CellFrameBuffer).
   final Set<int> _muxSeen = {};
   final List<double> _sweepCells = List.filled(96, double.nan);
   final List<double> _sweepTemps = List.filled(32, double.nan);
-  List<double> _goodCells = List.filled(96, double.nan);
-  DateTime _sweepStart = DateTime.now();
+
+  /// True once a full 32-index cell/temp sweep has been assembled at least once.
+  bool cellsComplete = false;
+
+  /// How many of the 96 cells have a value accumulated so far — for a
+  /// "populating…" indicator while [cellsComplete] is still false.
+  int get cellsSeen => _sweepCells.where((v) => !v.isNaN).length;
 
   // ── Computed properties ──────────────────────────────────────────────
 
@@ -148,6 +158,10 @@ class PackState {
 
     final values = List.generate(4, (i) => (raw >> (i * 14)) & 0x3FFF);
 
+    // Accumulate into the persistent sweep buffers. Values are kept between
+    // publishes (last-good per cell), so a mux dropped on this pass retains its
+    // previous value rather than blanking. Nothing is written to the displayed
+    // [cells]/[temps] until a full set is assembled below.
     if (mux <= 0x17) {
       final base = mux * 4;
       for (int i = 0; i < 4; i++) {
@@ -157,11 +171,8 @@ class PackState {
           // bq76PL536 register direct-read 6.25V full-scale (0.000382 V/count).
           // Ratio = 1.25x. Both produce the same voltage for the same cell.
           final voltage = values[i] * 0.000305;
-          _sweepCells[idx] = voltage;
-          // Incremental update: write directly to cells as each frame arrives
-          // so slow connections (OBDLink) show data without needing a full sweep
           if (voltage > 0.5 && voltage < 5.0) {
-            cells[idx] = voltage;
+            _sweepCells[idx] = voltage;
           }
         }
       }
@@ -173,51 +184,28 @@ class PackState {
           int v = values[i];
           if (v & 0x2000 != 0) v -= 0x4000;
           // CAN 0x6F2 temp frames appear to carry pre-converted °C (signed,
-          // 0.0122 °C/bit). If temps read wrong, the BMS may send raw 14-bit
-          // NTC ADC counts instead — use Beta equation:
-          //   ratio = raw/16383; r_ntc = 33046 * ratio / (1 - ratio);
-          //   T = 1/(1/298.15 + ln(r_ntc/10000)/4365) - 273.15
-          final temp = v * 0.0122;
-          _sweepTemps[idx] = temp;
-          // Incremental temp update too
-          final modIdx = idx ~/ 2;
-          if (modIdx < 16) {
-            if (idx % 2 == 0) {
-              temps[modIdx] = (temp, temps[modIdx].$2);
-            } else {
-              temps[modIdx] = (temps[modIdx].$1, temp);
-            }
-          }
+          // 0.0122 °C/bit).
+          _sweepTemps[idx] = v * 0.0122;
         }
       }
     }
 
-    // Reset stale sweep if >10 seconds without completing all 32 mux frames
-    if (_muxSeen.isNotEmpty &&
-        DateTime.now().difference(_sweepStart).inSeconds > 10) {
-      _muxSeen.clear();
-      _sweepCells.fillRange(0, 96, double.nan);
-      _sweepTemps.fillRange(0, 32, double.nan);
-    }
-
-    if (_muxSeen.isEmpty) _sweepStart = DateTime.now();
     _muxSeen.add(mux);
 
+    // Publish a complete snapshot only when every mux index has been seen since
+    // the last publish. On a fast link (MeatPi) that is one sweep (~1s); on a
+    // lossy link (OBDLink) it accumulates across several sweeps until the full
+    // set is present — so the brick table is never shown half-filled.
     if (_muxSeen.length >= 32) {
-      // Complete sweep — do a full atomic update with sanity filter
       for (int i = 0; i < 96; i++) {
-        final v = _sweepCells[i];
-        if (!v.isNaN && v > 0.5 && v < 5.0) {
-          cells[i] = v;
-        }
+        if (!_sweepCells[i].isNaN) cells[i] = _sweepCells[i];
       }
-      _goodCells = List.from(cells);
       for (int i = 0; i < 16; i++) {
         temps[i] = (_sweepTemps[i * 2], _sweepTemps[i * 2 + 1]);
       }
+      cellsComplete = true;
+      // Restart the cycle but KEEP the accumulated values (last-good).
       _muxSeen.clear();
-      _sweepCells.fillRange(0, 96, double.nan);
-      _sweepTemps.fillRange(0, 32, double.nan);
       return true;
     }
     return false;
