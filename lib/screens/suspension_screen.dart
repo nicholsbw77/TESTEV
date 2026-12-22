@@ -28,6 +28,7 @@ class _SuspensionScreenState extends State<SuspensionScreen> {
   bool _busy = false;
   String _status = 'Idle';
   final List<String> _log = [];
+  List<ChassisDtc> _dtcs = const [];
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +67,8 @@ class _SuspensionScreenState extends State<SuspensionScreen> {
           _busBanner(model.bus),
           const SizedBox(height: 8),
           _controlCard(model),
+          const SizedBox(height: 8),
+          _faultsCard(model),
           const SizedBox(height: 8),
           if (store == null)
             const Padding(
@@ -234,6 +237,178 @@ class _SuspensionScreenState extends State<SuspensionScreen> {
         ),
       ),
     );
+  }
+
+  // ── Chassis fault read / clear ─────────────────────────────────────────
+
+  Widget _faultsCard(AppModel model) {
+    final adapter = model.slcanAdapter;
+    if (adapter == null) return const SizedBox.shrink(); // needs TX (MeatPi)
+    final enabled = !_busy;
+
+    return Card(
+      color: const Color(0xFF1A1030),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: const [
+                Icon(Icons.report_gmailerrorred,
+                    color: Color(0xFFFF8A80), size: 18),
+                SizedBox(width: 6),
+                Text('CHASSIS FAULTS',
+                    style: TextStyle(
+                        color: Color(0xFFFF8A80),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5)),
+              ],
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Reads / clears DTCs on the chassis ECU (0x64B) — including the '
+              'ESP ride-height fault the active command can trip. Clear is the '
+              'UDS equivalent of the alert going away when you drive off.',
+              style: TextStyle(color: Color(0xFF90A4AE), fontSize: 11),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: enabled ? () => _readFaults(model) : null,
+                    icon: const Icon(Icons.search, size: 16),
+                    label: const Text('READ'),
+                    style: OutlinedButton.styleFrom(
+                        foregroundColor: const Color(0xFF90CAF9)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: enabled ? () => _clearFaults(model) : null,
+                    icon: const Icon(Icons.delete_sweep, size: 16),
+                    label: const Text('CLEAR ALL'),
+                    style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFFD50000)),
+                  ),
+                ),
+              ],
+            ),
+            if (_dtcs.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              for (final d in _dtcs)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 1),
+                  child: Text(
+                    '• 0x${d.hex}   status 0x${d.statusHex}',
+                    style: const TextStyle(
+                        fontFamily: 'RobotoMono',
+                        fontSize: 11,
+                        color: Color(0xFFFFCCBC)),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Arm active (TX) mode, run [body] with a controller, then return the
+  /// adapter to safe listen-only — the shared wrapper for any transmit action.
+  Future<void> _withActiveBus(
+    AppModel model,
+    Future<void> Function(SuspensionController ctl) body,
+  ) async {
+    final adapter = model.slcanAdapter;
+    if (adapter == null) return;
+    setState(() => _busy = true);
+    final ctl = SuspensionController(adapter, onLog: _appendLog);
+    try {
+      await adapter.setListenOnly(false); // arm TX (normal SLCAN mode)
+      ctl.open();
+      await body(ctl);
+    } catch (e) {
+      _appendLog('!! $e');
+      if (mounted) setState(() => _status = 'Error: $e');
+    } finally {
+      try {
+        await ctl.close();
+      } catch (_) {}
+      try {
+        await adapter.setListenOnly(true); // return to safe read-only
+        _appendLog('--- returned to listen-only ---');
+      } catch (_) {}
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _readFaults(AppModel model) async {
+    await _withActiveBus(model, (ctl) async {
+      _appendLog('--- reading chassis DTCs (19 02 FF → 0x64B) ---');
+      if (mounted) setState(() => _status = 'Reading faults…');
+      final dtcs = await ctl.readDtcs();
+      if (!mounted) return;
+      setState(() {
+        _dtcs = dtcs;
+        _status = dtcs.isEmpty
+            ? 'No stored chassis DTCs'
+            : '${dtcs.length} chassis DTC(s) stored';
+      });
+    });
+  }
+
+  Future<void> _clearFaults(AppModel model) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Clear all chassis faults?'),
+        content: const Text(
+          'Sends UDS 14 FF FF FF (ClearDiagnosticInformation) to 0x64B on the '
+          'live bus, erasing all stored DTCs on the chassis ECU.\n\n'
+          'Do this only with the car safe and stationary.',
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFFD50000)),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Clear')),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+
+    await _withActiveBus(model, (ctl) async {
+      _appendLog('--- clearing chassis DTCs (14 FF FF FF → 0x64B) ---');
+      if (mounted) setState(() => _status = 'Clearing faults…');
+      final res = await ctl.clearDtcs();
+      if (!mounted) return;
+      if (!res.accepted) {
+        setState(() => _status = 'Clear failed: ${res.error}');
+        return;
+      }
+      setState(() => _status = 'Cleared — verifying…');
+      // Confirm by re-reading.
+      try {
+        final dtcs = await ctl.readDtcs();
+        if (!mounted) return;
+        setState(() {
+          _dtcs = dtcs;
+          _status = dtcs.isEmpty
+              ? 'Cleared ✓ — no DTCs remain'
+              : 'Cleared; ${dtcs.length} still present (may need drive cycle)';
+        });
+      } catch (_) {
+        if (mounted) setState(() => _status = 'Cleared ✓ (re-read failed)');
+      }
+    });
   }
 
   void _appendLog(String line) {

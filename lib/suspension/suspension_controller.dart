@@ -53,6 +53,21 @@ class SuspensionResult {
   }
 }
 
+/// A diagnostic trouble code read from the chassis ECU (service 0x19).
+class ChassisDtc {
+  /// 3-byte DTC (ISO 14229 high-mid-low).
+  final int code;
+
+  /// DTC status byte (bit0 = testFailed, bit3 = confirmed, …).
+  final int status;
+
+  const ChassisDtc(this.code, this.status);
+
+  String get hex => code.toRadixString(16).toUpperCase().padLeft(6, '0');
+  String get statusHex =>
+      status.toRadixString(16).toUpperCase().padLeft(2, '0');
+}
+
 /// Drives the Tesla air-suspension ECU over UDS RoutineControl, on top of a
 /// raw-CAN [SlcanAdapter] (MeatPi WiCAN). Reuses the generic [IsoTpChannel].
 ///
@@ -199,6 +214,66 @@ class SuspensionController {
       _log('<<< ${_hex(reply)}   (stopped)');
     } on IsoTpError catch (e) {
       _log('!! stop: $e');
+    }
+  }
+
+  // ── Diagnostic trouble codes (chassis ECU) ─────────────────────────────
+
+  /// Send [req]; if the ECU answers with a negative response, open an extended
+  /// session (`10 03`) and retry once. DTC services usually work in the default
+  /// session, but some ECUs gate them behind the extended session.
+  Future<List<int>> _sendWithSessionFallback(
+      List<int> req, String label) async {
+    final ch = _ch;
+    if (ch == null) throw StateError('open() first');
+    _log('>>> ${_hex(req)}   ($label)');
+    try {
+      final reply = await ch.sendRecv(req);
+      _log('<<< ${_hex(reply)}');
+      return reply;
+    } on IsoTpNegativeResponse catch (e) {
+      _log('!! ${e.message} — retrying after 10 03');
+      if (await startSession()) {
+        final reply = await ch.sendRecv(req);
+        _log('<<< ${_hex(reply)}');
+        return reply;
+      }
+      rethrow;
+    }
+  }
+
+  /// `19 02 <mask>` — reportDTCByStatusMask. Returns the stored DTCs (possibly
+  /// empty). Throws on an unexpected reply.
+  Future<List<ChassisDtc>> readDtcs({int statusMask = 0xFF}) async {
+    final reply = await _sendWithSessionFallback(
+        [0x19, 0x02, statusMask], 'readDTCByStatusMask');
+    // Positive: 59 02 <availabilityMask> then N × (DTC hi, mid, lo, status).
+    if (reply.length < 3 || reply[0] != 0x59 || reply[1] != 0x02) {
+      throw IsoTpError('unexpected readDTC reply (${_hex(reply)})');
+    }
+    final out = <ChassisDtc>[];
+    for (var i = 3; i + 3 < reply.length; i += 4) {
+      final code = (reply[i] << 16) | (reply[i + 1] << 8) | reply[i + 2];
+      out.add(ChassisDtc(code, reply[i + 3]));
+    }
+    return out;
+  }
+
+  /// `14 FF FF FF` — ClearDiagnosticInformation (all groups). Returns a result
+  /// that is accepted on a `54` positive response. This is the UDS equivalent
+  /// of the fault clearing itself once the car drives off and re-evaluates.
+  Future<SuspensionResult> clearDtcs() async {
+    try {
+      final reply = await _sendWithSessionFallback(
+          [0x14, 0xFF, 0xFF, 0xFF], 'clearDiagnosticInformation (all)');
+      final ok = reply.isNotEmpty && reply[0] == 0x54;
+      return SuspensionResult(
+          accepted: ok,
+          error: ok ? null : 'unexpected clear reply (${_hex(reply)})');
+    } on IsoTpNegativeResponse catch (e) {
+      return SuspensionResult(accepted: false, error: e.message);
+    } on IsoTpError catch (e) {
+      return SuspensionResult(accepted: false, error: e.toString());
     }
   }
 
