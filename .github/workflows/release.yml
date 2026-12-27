@@ -41,6 +41,10 @@ jobs:
           java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
+          # Pinned, NOT "stable". Flutter 3.50+ requires Gradle 9.3.1, which this
+          # July-2026 snapshot predates. 3.47.7 is the newest Flutter proven to
+          # build this codebase (run 37937302310, 2026-10-09).
+          flutter-version: 3.47.7
           channel: stable
           cache: true
       # Flutter resolves its JDK from the Android Studio bundle BEFORE JAVA_HOME,
@@ -62,6 +66,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # Pinned, NOT "stable". Flutter 3.50+ requires Gradle 9.3.1, which this
+          # July-2026 snapshot predates. 3.47.7 is the newest Flutter proven to
+          # build this codebase (run 37937302310, 2026-10-09).
+          flutter-version: 3.47.7
           channel: stable
           cache: true
       - run: flutter pub get
