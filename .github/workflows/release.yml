@@ -10,6 +10,7 @@ name: release
 on:
   push:
     tags: ['v*']
+    branches: ['release/**']
   workflow_dispatch:
     inputs:
       tag:
@@ -25,7 +26,9 @@ permissions:
   contents: write
 
 env:
-  VER: ${{ github.event.inputs.tag || github.ref_name }}
+  # Branch pushes give a ref like "release/v1.0.0", which cannot go in a
+  # filename, so fall back to the pubspec version for those dry runs.
+  VER: ${{ github.event.inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
 
 jobs:
   android:
@@ -77,7 +80,7 @@ jobs:
 
   publish:
     needs: [android, ios]
-    if: github.event_name == 'push' || inputs.publish
+    if: startsWith(github.ref, 'refs/tags/') || inputs.publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
