@@ -1,0 +1,113 @@
+# Builds the v1.0.0 battery-monitoring release (commit 905d148, 2026-07-21)
+# and attaches both binaries to a public GitHub Release.
+#
+# Assets:
+#   TESTEV-<ver>.apk           - installs directly on any Android device
+#   TESTEV-<ver>-unsigned.ipa  - iOS, UNSIGNED; needs Sideloadly/AltStore + the
+#                                user's own Apple ID. Not tap-to-install.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+      publish:
+        description: 'Create the GitHub Release (false = build only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  VER: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      # Flutter resolves its JDK from the Android Studio bundle BEFORE JAVA_HOME,
+      # and the runner's Studio ships JDK 25, which Gradle 8.11.1 rejects.
+      # Pin Flutter at the Temurin 21 setup-java just installed.
+      - run: flutter config --jdk-dir="$JAVA_HOME"
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk "TESTEV-${VER}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: TESTEV-*.apk
+          if-no-files-found: error
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        run: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/Runner.app
+          zip -qr "$GITHUB_WORKSPACE/TESTEV-${VER}-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-ipa
+          path: TESTEV-*-unsigned.ipa
+          if-no-files-found: error
+
+  publish:
+    needs: [android, ios]
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: dist
+      - run: ls -la dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: TESTEV ${{ github.event.inputs.tag || github.ref_name }} — Battery Monitor
+          files: dist/*
+          body: |
+            Battery and BMS monitoring for Tesla Model S/X over CAN.
+            Built from `905d148` (2026-07-21).
+
+            Live pack voltage, current, SoC, isolation resistance, max kW,
+            WOT amps, per-module brick delta, and charging/driving state.
+
+            Works with ELM327, OBDLink LX/MX+, WiCAN and other SLCAN adapters.
+
+            ## Downloads
+
+            **Android** — `TESTEV-*.apk`
+            Download, tap, allow "install unknown apps" when prompted. Nothing else needed.
+
+            **iOS** — `TESTEV-*-unsigned.ipa`
+            This build is **unsigned** and will *not* install by tapping it. You have to
+            re-sign it yourself using [Sideloadly](https://sideloadly.io) or
+            [AltStore](https://altstore.io) with your own Apple ID. On a free Apple ID
+            the install expires after **7 days** and you're capped at 3 sideloaded apps.
+            Tap-to-install on iOS needs a paid Apple Developer account.
